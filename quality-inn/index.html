@@ -270,7 +270,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;padding:12px 10px cal
 <header>
   <div class="topline"><a class="home" href="../">← Hotels</a></div>
   <h1>Quality Inn &amp; Suites Sandusky — Room Status</h1>
-  <div class="stamp">Last updated Nov 27, 2026 2:09 PM ET</div>
+  <div class="stamp">Last updated Nov 27, 2026 2:11 PM ET</div>
   <div class="hdr-acts" role="group" aria-label="Report and PDF">
     <button class="mi-open" id="miopen" type="button">Report issue</button>
     <button class="rpt-open" id="rptopen" type="button">Reports</button>
@@ -1284,7 +1284,10 @@ $("go").onclick=find; $("q").addEventListener("keydown",e=>{if(e.key==="Enter")f
   }
   async function flushQueue(){
     const q=loadQueue();
-    if(!q.length){ setSave("Saved",""); return; }
+    if(!q.length){
+      if(saveMsg==="Saving…") setSave("Saved just now","");
+      return;
+    }
     if(typeof navigator!=="undefined" && navigator.onLine===false){
       setSave("Offline — will retry when you’re back online","queued");
       return;
@@ -1668,6 +1671,9 @@ $("go").onclick=find; $("q").addEventListener("keydown",e=>{if(e.key==="Enter")f
   };
 
   window.addEventListener("online", ()=>flushQueue());
+  window.__pmFlush=flushQueue;
+  window.__pmLive=()=>live;
+  window.__pmDirty=()=>dirty;
   pollTimer=setInterval(()=>{ fetchState().catch(()=>{}); }, 8000);
   fetchState().catch(()=>{});
   flushQueue();
