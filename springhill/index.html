@@ -211,7 +211,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;padding:12px 10px cal
 <header>
   <div class="topline"><a class="home" href="../">← Hotels</a></div>
   <h1>SpringHill Suites — Room Status</h1>
-  <div class="stamp">Last updated Nov 27, 2026 12:43 PM ET</div>
+  <div class="stamp">Last updated Nov 27, 2026 2:09 PM ET</div>
   <div class="hdr-acts" role="group" aria-label="Report and PDF">
     <button class="mi-open" id="miopen" type="button">Report issue</button>
     <button class="rpt-open" id="rptopen" type="button">Reports</button>
@@ -493,7 +493,7 @@ function openRoom(n){
     if(p.s==="u") body=`<div class="none">Not checked yet on the Preventive Maintenance tab.</div>`;
     else{
       if(p.date) body+=`<div class="notes">Checked ${fmtD(p.date)}</div>`;
-      body+= (p.fails&&p.fails.length)?`<ul>${p.fails.map(x=>li("!",x[0],x[1]||"")).join("")}</ul>`:`<div class="none">All checks passed</div>`;
+      body+= (p.fails&&p.fails.length)?`<ul>${p.fails.map(x=>li("!",(x.length>2?x[1]:x[0]),(x.length>2?x[2]:x[1])||"")).join("")}</ul>`:`<div class="none">All checks passed</div>`;
       if(p.notes) body+=`<div class="notes">${esc(p.notes)}</div>`;
     }
     h+=`<div class="sec"><h3>PM check · ${esc(lab)}</h3>${body}</div>`;
