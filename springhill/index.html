@@ -211,7 +211,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;padding:12px 10px cal
 <header>
   <div class="topline"><a class="home" href="../">← Hotels</a></div>
   <h1>SpringHill Suites — Room Status</h1>
-  <div class="stamp">Last updated Oct 8, 2026 8:21 AM ET</div>
+  <div class="stamp">Last updated Nov 27, 2026 12:01 PM ET</div>
   <div class="hdr-acts" role="group" aria-label="Report and PDF">
     <button class="mi-open" id="miopen" type="button">Report issue</button>
     <button class="rpt-open" id="rptopen" type="button">Reports</button>
@@ -314,6 +314,9 @@ const CATS=DATA.cats||[], CATBY={}; CATS.forEach(c=>CATBY[c.k]=c);
 const CCOL={o:"#F8696B",p:"#FFC24D",c:"#92D050",u:"url(#hatch)"};
 const CSW={o:"background:#F8696B",p:"background:#FFC24D",c:"background:#92D050",u:""};
 const CNAME={o:"Open",p:"Past only",c:"Clean",u:"Not checked"};
+function cnames(c){return (c&&c.labels)||CNAME;}
+function clegTxt(c,k){const d={o:"not done yet",p:"in log before",c:"checked, none logged",u:"no history"}; return ((c&&c.legend)||d)[k]||"";}
+function isPm(c){return !!(c&&c.kind==="pm");}
 let cat=null;   // null = Overall
 function cs(r,k){return (r&&r.cs&&r.cs[k])||["u","",0,""];}
 function fill(r){ if(!cat) return COL[r.status]; return CCOL[cs(r,cat.k)[0]]; }
@@ -443,7 +446,7 @@ function fmtD(iso){if(!iso)return "Undated";const [y,m,d]=iso.split("-");return 
 function histHtml(r){
   const hs=r.hist||[];
   const catTag=x=>esc(x[1])+(x[3]?" + "+esc(x[3]):"");
-  if(cat){
+  if(cat&&!isPm(cat)){
     const nh=hs.filter(x=>hmatch(x,cat)).length;
     let h=`<div class="sec"><h3>Past issues <span class="hcount">· ${nh} ${esc(cat.label)} of ${hs.length} in maintenance log</span></h3>`;
     if(r.rep) h+=`<div class="rep">⚠ Repeat problem: ${esc(r.rep)}</div>`;
@@ -479,9 +482,22 @@ function openRoom(n){
   } else {
     h+=`</div><div class="unc">Not checked yet</div>`;
   }
-  if(cat){ const c=cs(r,cat.k);
-    h=h.replace(`<div class="meta">`,`<div class="cst${c[0]==="u"?" hatch":""}" style="${CSW[c[0]]||""}"><b>${esc(cat.label)}: ${CNAME[c[0]]}</b>${c[1]?" — "+esc(c[1]):""}${c[2]?`<br><small>${c[2]} past ${esc(cat.label)} issue${c[2]>1?"s":""} in log · last ${fmtD(c[3])}</small>`:""}</div><div class="meta">`); }
+  if(cat){ const c=cs(r,cat.k), CN=cnames(cat);
+    const extra=isPm(cat)?(c[3]?`<br><small>Checked ${fmtD(c[3])}</small>`:"")
+      :(c[2]?`<br><small>${c[2]} past ${esc(cat.label)} issue${c[2]>1?"s":""} in log · last ${fmtD(c[3])}</small>`:"");
+    h=h.replace(`<div class="meta">`,`<div class="cst${c[0]==="u"?" hatch":""}" style="${CSW[c[0]]||""}"><b>${esc(cat.label)}: ${CN[c[0]]||CNAME[c[0]]}</b>${c[1]?" — "+esc(c[1]):""}${extra}</div><div class="meta">`); }
   if(r.notes) h+=`<div class="sec"><h3>Notes</h3><div class="notes">${esc(r.notes)}</div></div>`;
+  if(r.pm){
+    const p=r.pm, lab={o:"Needs work",c:"Passed",u:"Not checked"}[p.s]||"Not checked";
+    let body="";
+    if(p.s==="u") body=`<div class="none">Not checked yet on the Preventive Maintenance tab.</div>`;
+    else{
+      if(p.date) body+=`<div class="notes">Checked ${fmtD(p.date)}</div>`;
+      body+= (p.fails&&p.fails.length)?`<ul>${p.fails.map(x=>li("!",x[0],x[1]||"")).join("")}</ul>`:`<div class="none">All checks passed</div>`;
+      if(p.notes) body+=`<div class="notes">${esc(p.notes)}</div>`;
+    }
+    h+=`<div class="sec"><h3>PM check · ${esc(lab)}</h3>${body}</div>`;
+  }
   h+=`<button class="rpt" id="rpt" type="button">🛠 Report issue for this room</button>`;
   h+=HPBAR;
   h+=histHtml(r);
@@ -600,10 +616,30 @@ function renderCat(){
   $("legO").classList.toggle("hide",!!cat); $("sumO").classList.toggle("hide",!!cat);
   $("catcard").classList.toggle("hide",!cat); $("clist").classList.toggle("hide",!cat);
   FLOOR_NUMS.forEach(f=>{const s=$("s"+f); if(!s)return; if(!cat){s.textContent=s.dataset.o;return;}
-    const rs=Object.values(rooms).filter(r=>Math.floor(r.n/100)===f); const o=rs.filter(r=>cs(r,cat.k)[0]==="o").length, p=rs.filter(r=>cs(r,cat.k)[0]==="p").length;
+    const rs=Object.values(rooms).filter(r=>Math.floor(r.n/100)===f);
+    if(isPm(cat)){
+      const o=rs.filter(r=>cs(r,cat.k)[0]==="o").length, p=rs.filter(r=>cs(r,cat.k)[0]==="c").length, u=rs.filter(r=>cs(r,cat.k)[0]==="u").length;
+      s.textContent=o+" needs work · "+p+" passed"; return;
+    }
+    const o=rs.filter(r=>cs(r,cat.k)[0]==="o").length, p=rs.filter(r=>cs(r,cat.k)[0]==="p").length;
     s.textContent=o+" open · "+p+" past only";});
   if(!cat) return;
-  const c=ccount(cat.k), L=esc(cat.label);
+  const c=ccount(cat.k), L=esc(cat.label), CN=cnames(cat);
+  if(isPm(cat)){
+    $("csum").innerHTML=`${L}: ${c.o} needs work, ${c.c} passed, ${c.u} not checked<small>Colors show ${L} only · tap a room or a list row for details</small>`;
+    $("cleg").innerHTML=[["o","Needs work"],["c","Passed"],["u","Not checked"]]
+      .map(([k,l])=>`<div><span class="sw${k==="u"?" hatch":""}" style="${CSW[k]}"></span><span><b>${CN[k]}</b> (${c[k]})<br><small style="color:var(--muted)">${esc(clegTxt(cat,k))}</small></span></div>`).join("");
+    const list=Object.values(rooms).filter(r=>cs(r,cat.k)[0]==="o").sort((a,b)=>a.n-b.n);
+    let h=`<h2>${L} — needs work (${list.length})</h2>`;
+    h+= list.length? list.map(r=>{const x=cs(r,cat.k);
+        const note=x[1]?esc(x[1]):`<i>Needs work</i>`;
+        const when=x[3]?` · ${fmtD(x[3])}`:"";
+        return `<button class="row" type="button" data-room="${r.n}"><span class="sw" style="${CSW[x[0]]}"></span><span class="rn">${r.n}<small>${esc(r.type||"")}${when}</small></span><span class="nt">${note}</span></button>`;}).join("")
+      : `<div class="none">No rooms currently need PM work</div>`;
+    h+=`<div class="foot">${c.c} passed and ${c.u} not-checked room${c.u===1?"":"s"} are not listed.</div>`;
+    $("clist").innerHTML=h;
+    return;
+  }
   $("csum").innerHTML=`${L}: ${c.o} open, ${c.p} past only, ${c.c} clean${c.u?`, ${c.u} not checked`:""}<small>Colors show ${L} only · tap a room or a list row for details</small>`;
   $("cleg").innerHTML=[["o","Open – not done yet"],["p","Past only – in log before"],["c","Clean – checked, none logged"],["u","Not checked, no history"]]
     .map(([k,l])=>`<div><span class="sw${k==="u"?" hatch":""}" style="${CSW[k]}"></span><span><b>${CNAME[k]}</b> (${c[k]})<br><small style="color:var(--muted)">${l.split(" – ")[1]||""}</small></span></div>`).join("");
@@ -782,16 +818,24 @@ function buildReport(sel){
   sel.cats.forEach(cat=>{
     const list=Object.values(rooms).filter(r=>cs(r,cat.k)[0]==="o").sort((a,b)=>a.n-b.n);
     const cnt=ccount(cat.k);
-    lines.push(`${cat.label.toUpperCase()} — ${list.length} open`);
-    lines.push(`  Open ${cnt.o} · Past only ${cnt.p} · Clean ${cnt.c} · Not checked ${cnt.u}`);
+    const CN=cnames(cat);
+    if(isPm(cat)){
+      lines.push(`${cat.label.toUpperCase()} — ${list.length} needs work`);
+      lines.push(`  Needs work ${cnt.o} · Passed ${cnt.c} · Not checked ${cnt.u}`);
+    } else {
+      lines.push(`${cat.label.toUpperCase()} — ${list.length} open`);
+      lines.push(`  Open ${cnt.o} · Past only ${cnt.p} · Clean ${cnt.c} · Not checked ${cnt.u}`);
+    }
     list.forEach(r=>{
       const x=cs(r,cat.k);
-      const note=x[1]||"Open";
+      const note=x[1]||(isPm(cat)?"Needs work":"Open");
       lines.push(`  ${r.n} — ${note}`);
     });
     lines.push("");
-    const html=`<p class="note">Open <b>${cnt.o}</b> · Past only <b>${cnt.p}</b> · Clean <b>${cnt.c}</b> · Not checked <b>${cnt.u}</b></p>${catTable(list,cat)}`;
-    secs.push({title:cat.label+" — open needs", html});
+    const html=isPm(cat)
+      ? `<p class="note">Needs work <b>${cnt.o}</b> · Passed <b>${cnt.c}</b> · Not checked <b>${cnt.u}</b></p>${catTable(list,cat)}`
+      : `<p class="note">Open <b>${cnt.o}</b> · Past only <b>${cnt.p}</b> · Clean <b>${cnt.c}</b> · Not checked <b>${cnt.u}</b></p>${catTable(list,cat)}`;
+    secs.push({title:cat.label+(isPm(cat)?" — needs work":" — open needs"), html});
   });
   const subjectParts=[...(sel.full?["Overall"]:[]),...sel.cats.map(c=>c.label)];
   const fname=`${RP.file_prefix||"Report"}_Room_Condition_${rptStampFile()}.pdf`;
