@@ -276,7 +276,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;padding:12px 10px cal
 <header>
   <div class="topline"><a class="home" href="../">← Hotels</a></div>
   <h1>SpringHill Suites — Room Status</h1>
-  <div class="stamp">Last updated Dec 14, 2026 10:18 AM ET</div>
+  <div class="stamp">Last updated Dec 14, 2026 10:44 AM ET</div>
   <div class="hdr-acts" role="group" aria-label="Report and PDF">
     <button class="mi-open" id="miopen" type="button">Report issue</button>
     <button class="rpt-open" id="rptopen" type="button">Reports</button>
@@ -1154,6 +1154,9 @@ $("go").onclick=find; $("q").addEventListener("keydown",e=>{if(e.key==="Enter")f
   let inspectN = null;
   let saveTimer = null;
   let pollTimer = null;
+  let stateLoaded = false;
+  let checking = false;
+  const POLL_MS = 60000;   // cheap /version check; the full room list is only re-downloaded when it changes
   let saveMsg = "";
 
   function todayISO(){
@@ -1256,6 +1259,7 @@ $("go").onclick=find; $("q").addEventListener("keydown",e=>{if(e.key==="Enter")f
     const d=await r.json();
     if(!d || !d.ok) throw new Error(d&&d.error||"bad state");
     live={rev:d.rev||0, rooms:d.rooms||{}};
+    stateLoaded=true;
     applyLiveToMap();
     return d;
   }
@@ -1277,7 +1281,7 @@ $("go").onclick=find; $("q").addEventListener("keydown",e=>{if(e.key==="Enter")f
   }
   function scheduleFlush(){
     clearTimeout(saveTimer);
-    saveTimer=setTimeout(flushQueue, 400);
+    saveTimer=setTimeout(flushQueue, 1500);   // batch quick taps into one save (fewer KV writes)
   }
   async function ensurePin(){
     let pin=getPin();
@@ -1363,6 +1367,7 @@ $("go").onclick=find; $("q").addEventListener("keydown",e=>{if(e.key==="Enter")f
     }
     saveQueue(remain);
     applyLiveToMap();
+    if(remain.length<q.length) fetchState().catch(()=>{});   // our own save landed: pull the fresh list once
     if(!remain.length) setSave("Saved just now","");
     else setTimeout(flushQueue, 4000);
   }
@@ -1706,7 +1711,28 @@ $("go").onclick=find; $("q").addEventListener("keydown",e=>{if(e.key==="Enter")f
   window.__pmFlush=flushQueue;
   window.__pmLive=()=>live;
   window.__pmDirty=()=>dirty;
-  pollTimer=setInterval(()=>{ fetchState().catch(()=>{}); }, 8000);
+  // Poll only the version number (1 KV read), only while the tab is visible; fetch /state when it changes.
+  async function checkVersion(){
+    if(checking || (typeof document!=="undefined" && document.hidden)) return;
+    checking=true;
+    try{
+      if(!stateLoaded){ await fetchState(); return; }
+      const r=await fetch(API+"/version"+HQ, {cache:"no-store"});
+      if(!r.ok) return;
+      const d=await r.json();
+      if(d && d.ok && Number(d.rev)!==Number(live.rev)) await fetchState();
+    }catch(e){ /* offline: try again next tick */ }
+    finally{ checking=false; }
+  }
+  function startPoll(){ if(!pollTimer) pollTimer=setInterval(checkVersion, POLL_MS); }
+  function stopPoll(){ if(pollTimer){ clearInterval(pollTimer); pollTimer=null; } }
+  document.addEventListener("visibilitychange", ()=>{
+    if(document.hidden){ stopPoll(); flushQueue(); }
+    else { checkVersion(); startPoll(); flushQueue(); }
+  });
+  window.addEventListener("pagehide", ()=>{ try{ flushQueue(); }catch(e){} });
+  window.__pmCheckVersion=checkVersion;
+  if(!document.hidden) startPoll();
   fetchState().catch(()=>{});
   flushQueue();
 })();
