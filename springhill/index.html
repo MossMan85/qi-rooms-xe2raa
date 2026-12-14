@@ -276,7 +276,7 @@ footer{font-size:11px;color:var(--muted);text-align:center;padding:12px 10px cal
 <header>
   <div class="topline"><a class="home" href="../">← Hotels</a></div>
   <h1>SpringHill Suites — Room Status</h1>
-  <div class="stamp">Last updated Dec 14, 2026 10:44 AM ET</div>
+  <div class="stamp">Last updated Dec 14, 2026 10:48 AM ET</div>
   <div class="hdr-acts" role="group" aria-label="Report and PDF">
     <button class="mi-open" id="miopen" type="button">Report issue</button>
     <button class="rpt-open" id="rptopen" type="button">Reports</button>
@@ -1150,6 +1150,8 @@ $("go").onclick=find; $("q").addEventListener("keydown",e=>{if(e.key==="Enter")f
   const HQ = "?hotel=" + encodeURIComponent(HOTEL_CODE);
   const LS_Q = HOTEL_CODE === "qi" ? "qi-pm-queue" : HOTEL_CODE + "-pm-queue";  // QI keeps its old key so queued saves still flush
   let live = {rev:0, rooms:{}};
+  // keep the build-time PM data separate: rooms[n].pm gets overwritten with the merged live view
+  Object.keys(rooms).forEach(k=>{ if(rooms[k] && rooms[k].pmBuilt===undefined) rooms[k].pmBuilt = rooms[k].pm || null; });
   let dirty = {};       // room -> {items:{key:{v,note}}, notes?, date?}
   let inspectN = null;
   let saveTimer = null;
@@ -1180,7 +1182,7 @@ $("go").onclick=find; $("q").addEventListener("keydown",e=>{if(e.key==="Enter")f
   function roomView(n){
     // merge: empty < build-time < live < dirty
     const base = emptyItems();
-    const built = (rooms[n] && rooms[n].pm) || {};
+    const built = (rooms[n] && rooms[n].pmBuilt) || {};
     if(built.items){
       Object.keys(built.items).forEach(k=>{
         const it=built.items[k];
