@@ -32,8 +32,8 @@ header p{margin:4px 0 0;font-size:13px;opacity:.85}
 .rep{background:#fff;border-radius:14px;padding:14px;border:1px solid #e2e6ec;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:14px}
 .rep h2{margin:0 0 4px;font-size:18px;color:var(--navy)}
 .rep p{margin:0 0 10px;font-size:13px;color:var(--muted);line-height:1.35}
-.repbtns{display:flex;gap:8px}
-.repbtns a{flex:1;text-align:center;text-decoration:none;font-size:14px;font-weight:700;color:#fff;background:#E67E22;border-radius:8px;padding:12px 8px}
+.repbtns{display:flex;gap:8px;flex-wrap:wrap}
+.repbtns a{flex:1 1 30%;text-align:center;text-decoration:none;font-size:14px;font-weight:700;color:#fff;background:#E67E22;border-radius:8px;padding:12px 8px}
 footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 12px 20px}
 </style>
 </head>
@@ -64,12 +64,22 @@ footer{text-align:center;font-size:11px;color:var(--muted);padding:8px 12px 20px
       <span class="go">Open map →</span>
     </div>
   </a>
+  <a class="card" href="comfort-inn/">
+    <img src="assets/comfort-inn.jpg" alt="Comfort Inn River's Edge floor plan" width="900" height="600" loading="lazy">
+    <div class="body">
+      <h2>Comfort Inn River's Edge</h2>
+      <p class="addr">132 N Main St, Huron, OH 44839</p>
+      <p class="sub">Floors 1–3 · 65 rooms · room checks &amp; maintenance map</p>
+      <span class="go">Open map →</span>
+    </div>
+  </a>
   <div class="rep">
     <h2>Inspection reports</h2>
     <p>Pick any checklist items (like tub surface) and list every room that failed, passed, or isn't inspected yet. Print it or copy it for an email.</p>
     <div class="repbtns">
       <a href="quality-inn/?report=1">Quality Inn report →</a>
       <a href="springhill/?report=1&amp;hotel=sh">SpringHill report →</a>
+      <a href="comfort-inn/?report=1&amp;hotel=ci">Comfort Inn report →</a>
     </div>
   </div>
 </div>

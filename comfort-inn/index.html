@@ -1,0 +1,2151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#1d3557">
+<title>Comfort Inn River&#x27;s Edge — Room Status</title>
+<style>
+:root{--perfect:#92D050;--good:#FFEB84;--bad:#F8696B;--unchk:#FFFFFF;--area:#D9DCE1;--ink:#1f2933;--muted:#6b7580;--navy:#1d3557;--line:#46505a;--bg:#f3f5f8}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+header{background:var(--navy);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
+header .topline{margin:0 0 4px}header .home{color:#cfd8e3;font-size:12.5px;font-weight:600;text-decoration:none}header .home:active{opacity:.7}header h1{margin:0;font-size:17px;line-height:1.25;font-weight:700;letter-spacing:.1px}
+header .stamp{margin-top:3px;font-size:11.5px;opacity:.8}
+.wrap{padding:10px 10px 0}
+.card{background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:10px 12px;margin-bottom:10px}
+.pmper{margin-top:8px;font-size:12.5px;line-height:1.35;color:#1f2933;background:#eef4fb;border-radius:8px;padding:7px 9px}
+.pmper.soon{background:#fff3cd}
+details.oldck{margin:10px 0;border:1px solid #d0d5dd;border-radius:10px;padding:6px 10px;background:#fafbfc}
+details.oldck>summary{font-weight:700;font-size:13px;color:#5a6573;cursor:pointer}
+.pmln{margin:6px 0 2px;font-size:13px;padding:6px 9px;border-radius:8px;background:#fdeceb;color:#8a1c14}
+.pmln.ok{background:#eef8e4;color:#2e6b12}
+.legend{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12.5px}
+.legend div{display:flex;align-items:center;gap:7px;line-height:1.2}
+.sw{flex:0 0 auto;width:18px;height:18px;border-radius:4px;border:1px solid rgba(0,0,0,.35)}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.summary .n{font-size:20px;font-weight:700;line-height:1.1}
+.summary .l{font-size:11px;color:var(--muted)}
+.summary > div{border-radius:8px;padding:6px 2px;border:1px solid rgba(0,0,0,.12)}
+.prog{margin-top:9px;display:flex;align-items:center;gap:10px;font-size:13px}
+.bar{flex:1;height:10px;border-radius:5px;background:#e6e9ee;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#5aa02c,#92D050)}
+.prog b{font-size:15px}
+.tabs{display:flex;gap:6px;margin-bottom:8px;position:sticky;top:0;z-index:5;background:var(--bg);padding:6px 0}
+.tabs button{flex:1;border:1px solid #c5ccd6;background:#fff;border-radius:10px;padding:8px 6px;font-size:15px;font-weight:600;color:var(--ink);font-family:inherit}
+.tabs button small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:1px}
+.tabs button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.tabs button.on small{color:#cfd8e3}
+.tools{display:flex;align-items:center;gap:6px;margin:0 0 6px;font-size:12px;color:var(--muted)}
+.tools button{border:1px solid #c5ccd6;background:#fff;border-radius:8px;min-width:38px;height:34px;font-size:17px;font-weight:600;color:var(--ink);font-family:inherit}
+.tools button.fit{font-size:13px;padding:0 10px}
+.tools input{flex:1;min-width:0;height:34px;border:1px solid #c5ccd6;border-radius:8px;padding:0 9px;font-size:16px;font-family:inherit;margin-left:4px}
+.tools button.go{border:0;background:var(--navy);color:#fff;font-size:15px;padding:0 12px}
+.hint{font-size:11.5px;color:var(--muted);margin:0 2px 6px}
+#mapbox{overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;background:#fff;border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.08);padding:8px;max-height:calc(100vh - 120px)}
+#mapbox svg{display:block}
+.room{cursor:pointer}
+.room rect{stroke:var(--line);stroke-width:.09}
+.room.sel rect{stroke:#0b5cff;stroke-width:.35}
+.area rect,.area path{fill:var(--area);stroke:var(--line);stroke-width:.09}
+.lbl{font-weight:700;fill:#111;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.typ{font-weight:500;fill:#333;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.alb{fill:#4b5560;text-anchor:middle;dominant-baseline:central;pointer-events:none;font-weight:500}
+.ttl rect{fill:#fff;stroke:#555;stroke-width:.1}
+.ttl text{fill:#222;text-anchor:middle;dominant-baseline:central;font-weight:500}
+footer{font-size:11px;color:var(--muted);text-align:center;padding:12px 10px calc(16px + env(safe-area-inset-bottom))}
+/* bottom sheet */
+#ov{position:fixed;inset:0;background:rgba(15,23,35,.45);opacity:0;pointer-events:none;transition:opacity .18s;z-index:20}
+#ov.show{opacity:1;pointer-events:auto}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.2);max-height:82vh;overflow:auto;-webkit-overflow-scrolling:touch;transform:translateY(105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;padding:6px 16px calc(18px + env(safe-area-inset-bottom))}
+#sheet.show{transform:translateY(0);visibility:visible;transition:transform .22s ease,visibility 0s}
+@media (min-width:700px){#sheet{left:50%;right:auto;width:560px;margin-left:-280px}}
+.grab{width:40px;height:5px;border-radius:3px;background:#cfd4da;margin:4px auto 8px}
+.sh-head{display:flex;align-items:flex-start;gap:10px}
+.sh-head h2{margin:0;font-size:24px;line-height:1.1}
+.sh-head .tc{display:inline-block;margin-top:5px;font-size:13px;font-weight:600;background:#eef1f5;border:1px solid #d5dbe3;border-radius:6px;padding:2px 7px;color:#333}
+.x{margin-left:auto;border:0;background:#eef1f5;width:38px;height:38px;border-radius:19px;font-size:22px;line-height:38px;color:#333;padding:0;font-family:inherit}
+.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:14px;padding:4px 11px;border:1px solid rgba(0,0,0,.25);color:#1b1b1b}
+.meta{display:flex;align-items:center;gap:10px;margin:10px 0 6px;flex-wrap:wrap}
+.meta .cnt{font-size:14px;font-weight:600}
+.mini{height:8px;border-radius:4px;background:#e6e9ee;overflow:hidden;margin-bottom:8px}
+.mini i{display:block;height:100%}
+.sec h3{margin:14px 0 6px;font-size:13px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.sec ul{list-style:none;margin:0;padding:0}
+.sec li{display:flex;gap:8px;align-items:flex-start;padding:8px 10px;border-radius:8px;margin-bottom:5px;font-size:15px;line-height:1.3}
+.sec li .ic{flex:0 0 auto;font-weight:800;width:16px;text-align:center}
+.need li{background:#fdeceb}
+.need li .ic{color:#c62828}
+.fixd li{background:#eef8e4}
+.fixd li .ic{color:#3d8b1f}
+.sec li b{font-weight:650}
+.none{font-size:14px;color:var(--muted);padding:2px 2px 4px}
+.blank{font-size:12.5px;color:var(--muted);margin:2px 2px 0;font-style:italic}
+.notes{background:#f5f7fa;border-left:4px solid #9aa5b1;padding:8px 10px;border-radius:6px;font-size:14.5px;white-space:pre-wrap}
+.hist li{background:#f3f5f9;display:block;padding:7px 10px}
+.hist .hd{display:flex;gap:8px;align-items:baseline;font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.hist .hd b{color:#1f2933;font-weight:650}
+.hist .cat{display:inline-block;font-size:11.5px;font-weight:700;border-radius:10px;padding:1px 8px;background:#e3e8f0;color:#2b3440}
+.hist .tx{font-size:14.5px}
+.hist .more{display:none}
+.hist.all .more{display:block}
+.showall{border:1px solid #c5ccd6;background:#fff;border-radius:8px;padding:7px 12px;font-size:14px;font-weight:600;color:var(--navy);font-family:inherit;width:100%;margin-top:2px}
+.rep{display:inline-block;margin:0 0 6px;font-size:12.5px;font-weight:700;color:#8a1c14;background:#fde2e1;border:1px solid #f3a19b;border-radius:8px;padding:5px 9px;line-height:1.35}
+.hcount{font-size:12.5px;color:var(--muted);font-weight:500;text-transform:none;letter-spacing:0}
+/* header action buttons (Report issue / Reports) */
+.hdr-acts{display:flex;gap:8px;padding:8px 14px 10px;background:var(--navy);border-top:1px solid rgba(255,255,255,.12)}
+.hdr-acts button{flex:1;border:0;border-radius:10px;padding:11px 10px;font-size:14.5px;font-weight:700;font-family:inherit;line-height:1.15;min-height:42px}
+.hdr-acts .mi-open{background:#c0392b;color:#fff}
+.hdr-acts .rpt-open{background:#fff;color:var(--navy)}
+.hdr-acts .mi-open:active,.hdr-acts .rpt-open:active{opacity:.85}
+.rpt{display:block;width:100%;margin:12px 0 2px;border:0;background:#c0392b;color:#fff;border-radius:10px;padding:12px;font-size:16px;font-weight:700;font-family:inherit}
+.hpbar{display:flex;gap:8px;margin:8px 0 2px}
+.hpbar button{flex:1;border-radius:10px;padding:11px 8px;font-size:15px;font-weight:700;font-family:inherit;line-height:1.15}
+.hpbar .hp-pdf{border:0;background:var(--navy);color:#fff;flex:1.4}
+.hpbar .hp-prt{border:1px solid var(--navy);background:#fff;color:var(--navy)}
+.hpbar button:disabled{opacity:.55}
+.hpstat{display:none;font-size:13px;line-height:1.35;margin:6px 2px 0;color:#2f5d1e}
+.hpstat.err{color:#c62828;font-weight:600}
+#mi{position:fixed;left:0;right:0;bottom:0;z-index:31;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;transform:translateY(105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;padding:6px 16px calc(18px + env(safe-area-inset-bottom))}
+#mi.show{transform:translateY(0);visibility:visible;transition:transform .22s ease,visibility 0s}
+#miov{position:fixed;inset:0;background:rgba(15,23,35,.45);opacity:0;pointer-events:none;transition:opacity .18s;z-index:30}
+#miov.show{opacity:1;pointer-events:auto}
+@media (min-width:700px){#mi{left:50%;right:auto;width:560px;margin-left:-280px}}
+#mi form{margin:0}
+#mi label.f{display:block;font-size:13px;font-weight:700;color:#3a4450;margin:12px 0 5px}
+#mi label.f i{font-style:normal;color:#c0392b}
+#mi select,#mi textarea{width:100%;font-size:16px;font-family:inherit;border:1px solid #b9c1cb;border-radius:10px;padding:11px 10px;background:#fff;color:var(--ink)}
+#mi select{-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,#555 50%),linear-gradient(135deg,#555 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 12px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:30px}
+#mi textarea{min-height:104px;resize:vertical}
+#mi .bad{border-color:#c62828;box-shadow:0 0 0 2px rgba(198,40,40,.18)}
+.seg{display:flex;gap:8px}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;text-align:center;border:1px solid #b9c1cb;border-radius:10px;padding:11px 6px;font-size:16px;font-weight:600;background:#fff}
+.seg input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.seg input.u:checked+span{background:#c0392b;border-color:#c0392b}
+.mi-send{display:block;width:100%;margin-top:16px;border:0;background:#c0392b;color:#fff;border-radius:12px;padding:14px;font-size:17px;font-weight:700;font-family:inherit}
+.mi-note{font-size:13px;color:#4b5560;text-align:center;margin:8px 4px 0;line-height:1.35}
+.mi-err{color:#c62828;font-size:13.5px;font-weight:600;margin-top:10px;display:none}
+.mi-ok{display:none;margin-top:12px;background:#eef8e4;border:1px solid #b9dca0;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4}
+.mi-ok a{color:var(--navy);font-weight:700}
+.mi-pv{font-size:12px;color:var(--muted);margin-top:4px}
+/* category picker + view */
+.catbar{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 2px 8px;margin:0 -10px 2px;padding-left:10px;padding-right:10px}
+.catbar::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid #c5ccd6;background:#fff;border-radius:18px;padding:8px 13px;font-size:14.5px;font-weight:600;color:var(--ink);font-family:inherit;white-space:nowrap;line-height:1.1}
+.chip.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.chip .k{display:inline-block;min-width:19px;margin-left:6px;padding:1px 5px;border-radius:9px;background:#fde2e1;color:#8a1c14;font-size:12px;font-weight:700;text-align:center}
+.chip.on .k{background:#F8696B;color:#fff}
+.catlbl{font-size:11.5px;color:var(--muted);margin:0 2px 5px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.hide{display:none!important}
+.csum{font-size:15px;font-weight:700;margin:0 0 8px}
+.csum small{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-top:2px}
+.clegend{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:12.5px}
+.clegend div{display:flex;align-items:center;gap:7px;line-height:1.2}
+.hatch{background:repeating-linear-gradient(45deg,#fff 0 3px,#b9c0c8 3px 5px)}
+.golist{display:inline-block;margin-top:8px;font-size:13.5px;font-weight:700;color:var(--navy);text-decoration:none}
+#clist h2{margin:2px 0 8px;font-size:15px}
+#clist .row{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:left;border:0;border-top:1px solid #eceff3;background:#fff;padding:9px 2px;font-family:inherit;color:var(--ink);cursor:pointer}
+#clist .row:first-of-type{border-top:0}
+#clist .row .sw{margin-top:1px}
+#clist .rn{flex:0 0 auto;min-width:64px;font-size:15px;font-weight:700;line-height:1.2}
+#clist .rn small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+#clist .nt{flex:1;min-width:0;font-size:13.5px;line-height:1.3}
+#clist .nt i{font-style:normal;color:var(--muted)}
+#clist .pc{flex:0 0 auto;font-size:12px;font-weight:700;color:#5a4300;background:#fff1cc;border:1px solid #f0d58a;border-radius:10px;padding:2px 7px;white-space:nowrap}
+#clist .pc.z{color:var(--muted);background:#f3f5f8;border-color:#e0e4ea;font-weight:600}
+#clist .foot{font-size:12px;color:var(--muted);margin-top:6px}
+.cst{margin:4px 0 2px;padding:8px 10px;border-radius:8px;font-size:14.5px;line-height:1.35;border:1px solid rgba(0,0,0,.15)}
+.cst b{font-weight:700}
+.hist li.hit{background:#fff3d6;border-left:4px solid #e0a100}
+.hist li.hit .cat{background:#f7c948;color:#3d2e00}
+.hist.cat li:not(.hit){display:none}
+.hist.cat.all li:not(.hit){display:block;opacity:.8}
+/* common areas */
+.area.ca{cursor:pointer}
+.area.ca-o rect,.area.ca-o path{fill:#FAD2CF;stroke:#c62828;stroke-width:.2}
+.area.ca-p rect,.area.ca-p path{fill:#FFE7B0;stroke:#a67700;stroke-width:.16}
+.area.ca .alb{fill:#1f2933;font-weight:700}
+.area.sel rect,.area.sel path{stroke:#0b5cff;stroke-width:.38}
+.cab circle{stroke:#fff;stroke-width:.12}
+.cab text{fill:#fff;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#calist h2{margin:2px 0 4px;font-size:15px}
+#calist .sub{font-size:12px;color:var(--muted);margin:0 0 6px}
+#calist .row{display:flex;align-items:flex-start;gap:9px;width:100%;text-align:left;border:0;border-top:1px solid #eceff3;background:#fff;padding:9px 2px;font-family:inherit;color:var(--ink);cursor:pointer}
+#calist .row:first-of-type{border-top:0}
+#calist .rn{flex:1;min-width:0;font-size:15px;font-weight:700;line-height:1.25}
+#calist .rn small{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+#calist .pc{flex:0 0 auto;font-size:12px;font-weight:700;border-radius:10px;padding:2px 8px;white-space:nowrap;background:#f3f5f8;border:1px solid #e0e4ea;color:#3a4450}
+#calist .pc.o{background:#fde2e1;border-color:#f3a19b;color:#8a1c14}
+.hist .loc{font-size:12px;color:#4b5560}
+.hist .opn{display:inline-block;font-size:11px;font-weight:800;border-radius:10px;padding:1px 7px;background:#c62828;color:#fff}
+.unc{background:#f5f7fa;border:1px dashed #b9c1cb;border-radius:10px;padding:18px 12px;text-align:center;font-size:17px;font-weight:600;color:#56606b;margin-top:10px}
+/* reports panel */
+#rp{position:fixed;left:0;right:0;bottom:0;z-index:31;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;transform:translateY(105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;padding:6px 16px calc(18px + env(safe-area-inset-bottom))}
+#rp.show{transform:translateY(0);visibility:visible;transition:transform .22s ease,visibility 0s}
+#rpov{position:fixed;inset:0;background:rgba(15,23,35,.45);opacity:0;pointer-events:none;transition:opacity .18s;z-index:30}
+#rpov.show{opacity:1;pointer-events:auto}
+@media (min-width:700px){#rp{left:50%;right:auto;width:560px;margin-left:-280px}}
+#rp .rp-opts{margin:8px 0 0}
+#rp .rp-row{display:flex;align-items:flex-start;gap:10px;padding:9px 2px;border-top:1px solid #eceff3;font-size:15px;line-height:1.3}
+#rp .rp-row:first-child{border-top:0}
+#rp .rp-row input{margin-top:3px;width:18px;height:18px;flex:0 0 auto}
+#rp .rp-row b{font-weight:700}
+#rp .rp-row small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+#rp .rp-tools{display:flex;gap:8px;margin:10px 0 4px;flex-wrap:wrap}
+#rp .rp-tools button{border:1px solid #c5ccd6;background:#fff;border-radius:8px;padding:8px 12px;font-size:13.5px;font-weight:600;color:var(--ink);font-family:inherit}
+#rp .rp-acts{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+#rp .rp-acts .row{display:flex;gap:8px}
+#rp .rp-acts button{border:0;border-radius:12px;padding:14px 10px;font-size:16px;font-weight:700;font-family:inherit;color:#fff}
+#rp .rp-pdf{background:var(--navy);width:100%}
+#rp .rp-print,#rp .rp-email{flex:1}
+#rp .rp-print{background:#3a4f6a}
+#rp .rp-email{background:#c0392b}
+#rp .rp-acts button:disabled{opacity:.55}
+#rp .rp-err{color:#c62828;font-size:13.5px;font-weight:600;margin-top:10px;display:none}
+#rp .rp-ok{display:none;margin-top:12px;background:#eef8e4;border:1px solid #b9dca0;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4}
+#rp .rp-ok a{color:var(--navy);font-weight:700}
+#rp .rp-note{font-size:13px;color:#4b5560;text-align:center;margin:8px 4px 0;line-height:1.35}
+#rp .rp-sec{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin:14px 0 4px}
+/* Preventive Maintenance inspect mode — phone-first, big tap targets */
+.hdr-acts .pm-open{background:#0E6655;color:#fff}
+.pm-insp{display:block;width:100%;margin:12px 0 2px;border:0;background:#0E6655;color:#fff;border-radius:10px;padding:14px;font-size:17px;font-weight:700;font-family:inherit}
+.pm-insp:active{opacity:.9}
+#sheet.pm-mode{max-height:94vh}
+.pm-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin:4px 0 10px}
+.pm-pill{display:inline-block;border-radius:10px;padding:6px 10px;font-size:14px;font-weight:800;border:1px solid rgba(0,0,0,.15)}
+.pm-pill.o{background:#F8696B;color:#3b0a0a}
+.pm-pill.c{background:#92D050;color:#14330a}
+.pm-pill.u{background:#eef1f5;color:#445}
+.pm-counts{font-size:13px;color:var(--muted);margin-top:4px}
+.pm-save{font-size:12.5px;color:#0E6655;font-weight:700;min-height:18px}
+.pm-save.err{color:#c62828}
+.pm-save.queued{color:#8a5a00}
+.pm-field{display:block;font-size:13px;font-weight:700;color:#3a4450;margin:10px 0 5px}
+.pm-field input,.pm-field textarea,.pm-item textarea,#pmnotes{width:100%;font-size:16px;font-family:inherit;border:1px solid #b9c1cb;border-radius:10px;padding:11px 10px;background:#fff;color:var(--ink);-webkit-appearance:none}
+#pmnotes{min-height:84px;resize:vertical}
+.pm-sec{font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#fff;background:#1D3557;border-radius:8px;padding:8px 10px;margin:16px 0 8px}
+.pm-sec.Bathroom{background:#0E6655}
+.pm-sec.Furniture{background:#6E2C00}
+.pm-sec.Electrical{background:#1A5276}.pm-sec.HVAC{background:#7D3C98}
+.pm-item{border:1px solid #e4e8ee;border-radius:12px;padding:12px 10px 10px;margin:0 0 10px;background:#fff}
+.pm-item.fail{border-color:#f3a19b;background:#fff7f6}
+.pm-item.pass{border-color:#b9dca0;background:#f7fbf2}
+.pm-ih{font-size:16px;font-weight:800;line-height:1.25}
+.pm-full{font-size:13px;color:#4b5560;margin:3px 0 10px;line-height:1.35}
+.pm-tog{display:flex;gap:6px}
+.pm-tog button{flex:1;border:1px solid #b9c1cb;background:#fff;border-radius:10px;padding:12px 4px;font-size:14.5px;font-weight:700;font-family:inherit;color:var(--ink);min-height:46px}
+.pm-tog button.on[data-v="Pass"]{background:#92D050;border-color:#5ea126;color:#14330a}
+.pm-tog button.on[data-v="Needs work"]{background:#F8696B;border-color:#c62828;color:#3b0a0a}
+.pm-tog button.on[data-v=""]{background:#eef1f5;border-color:#9aa3ad}
+.pm-item textarea{margin-top:8px;min-height:52px;resize:vertical}
+.pm-acts{display:flex;flex-direction:column;gap:8px;margin:16px 0 8px}
+.pm-acts button{border:0;border-radius:12px;padding:14px 10px;font-size:16px;font-weight:700;font-family:inherit;color:#fff;min-height:48px}
+.pm-acts .pm-rest{background:#3a4f6a}
+.pm-acts .pm-pdf{background:var(--navy)}
+.pm-acts .pm-done{background:#0E6655}
+.pm-pin{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);padding:16px 16px calc(18px + env(safe-area-inset-bottom));}
+.pm-pin h2{margin:0 0 8px;font-size:20px}
+.pm-pin p{margin:0 0 12px;font-size:14px;color:#4b5560;line-height:1.4}
+.pm-pin input{width:100%;font-size:18px;letter-spacing:.12em;padding:14px 12px;border:1px solid #b9c1cb;border-radius:10px;font-family:inherit;margin-bottom:10px}
+.pm-pin .go{display:block;width:100%;border:0;background:var(--navy);color:#fff;border-radius:12px;padding:14px;font-size:17px;font-weight:700;font-family:inherit}
+.pm-pin .err{color:#c62828;font-weight:700;font-size:14px;min-height:18px;margin:0 0 8px}
+#pmpinov{position:fixed;inset:0;background:rgba(15,23,35,.45);z-index:39}
+#pmrep{position:fixed;left:0;right:0;bottom:0;z-index:31;background:#fff;border-radius:16px 16px 0 0;box-shadow:0 -6px 24px rgba(0,0,0,.25);max-height:92vh;overflow:auto;-webkit-overflow-scrolling:touch;transform:translateY(105%);visibility:hidden;transition:transform .22s ease,visibility 0s linear .22s;padding:6px 16px calc(18px + env(safe-area-inset-bottom))}
+#pmrep.show{transform:translateY(0);visibility:visible;transition:transform .22s ease,visibility 0s}
+#pmrepov{position:fixed;inset:0;background:rgba(15,23,35,.45);opacity:0;pointer-events:none;transition:opacity .18s;z-index:30}
+#pmrepov.show{opacity:1;pointer-events:auto}
+@media (min-width:700px){#pmrep{left:50%;right:auto;width:560px;margin-left:-280px}}
+#pmrep .sum{font-size:15px;line-height:1.45;margin:8px 0 12px}
+#pmrep .acts{display:flex;flex-direction:column;gap:8px}
+#pmrep .acts button{border:0;border-radius:12px;padding:14px;font-size:16px;font-weight:700;font-family:inherit;color:#fff}
+#pmrep .go-pdf{background:var(--navy)}
+#pmrep .go-mail{background:#c0392b}
+#pmrep .note{font-size:13px;color:#4b5560;text-align:center;margin-top:8px;line-height:1.35}
+#pmrep .ok,#pmrep .err{margin-top:10px;border-radius:10px;padding:10px 12px;font-size:14px;display:none}
+#pmrep .ok{background:#eef8e4;border:1px solid #b9dca0}
+#pmrep .err{background:#fde2e1;border:1px solid #f3a19b;color:#8a1c14;font-weight:600}
+
+/* Hotel report builder (read-only) */
+.hdr-acts{flex-wrap:wrap}
+.hdr-acts .rb-open{background:#E67E22;color:#fff;flex-basis:100%}
+.hdr-acts .rb-open:active{opacity:.85}
+#pmrb{position:fixed;inset:0;z-index:60;background:#f3f5f8;overflow:auto;-webkit-overflow-scrolling:touch;display:none}
+#pmrb.show{display:block}
+body.rb-open{overflow:hidden}
+#pmrb .rb-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:#1d3557;color:#fff;padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+#pmrb .rb-top h2{margin:0;font-size:19px;flex:1;text-align:center}
+#pmrb .rb-back{border:0;background:rgba(255,255,255,.15);color:#fff;border-radius:9px;padding:9px 12px;font-size:15px;font-weight:700;font-family:inherit}
+#pmrb .rb-sp{width:70px}
+#pmrb .rb-body{padding:12px 12px calc(24px + env(safe-area-inset-bottom));max-width:820px;margin:0 auto}
+#pmrb .rb-lbl{font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:#3a4450;margin:12px 0 6px}
+#pmrb .rb-muted{color:#6b7580;font-weight:600;text-transform:none;letter-spacing:0}
+#pmrb .rb-seg{display:flex;gap:6px}
+#pmrb .rb-seg button{flex:1;border:1.5px solid #b9c1cb;background:#fff;border-radius:10px;padding:12px 6px;font-size:15px;font-weight:700;font-family:inherit;color:#1f2933;min-height:46px}
+#pmrb .rb-seg button.on{background:#1d3557;border-color:#1d3557;color:#fff}
+#pmrb .rb-filters{flex-wrap:wrap}
+#pmrb .rb-filters button{flex:1 1 40%}
+#pmrb .rb-rowhead{display:flex;justify-content:space-between;align-items:flex-end;gap:8px}
+#pmrb .rb-mini{display:flex;gap:6px;margin-bottom:6px}
+#pmrb .rb-mini button{border:1.5px solid #1d3557;background:#fff;color:#1d3557;border-radius:9px;padding:8px 12px;font-size:14px;font-weight:700;font-family:inherit}
+#pmrb .rb-sec{margin:0 0 10px}
+#pmrb .rb-sech{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;color:#fff;background:#1D3557;border-radius:8px;padding:6px 10px;margin:0 0 6px}
+#pmrb .rb-sech.Bathroom{background:#0E6655}
+#pmrb .rb-sech.Furniture{background:#6E2C00}
+#pmrb .rb-sech.Electrical{background:#1A5276}
+#pmrb .rb-sech.HVAC{background:#7D3C98}
+#pmrb .rb-sech button{border:1px solid rgba(255,255,255,.7);background:transparent;color:#fff;border-radius:7px;padding:4px 9px;font-size:12px;font-weight:700;font-family:inherit;text-transform:none;letter-spacing:0}
+#pmrb .rb-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#pmrb .rb-chk{display:flex;align-items:center;gap:9px;background:#fff;border:1.5px solid #dfe4ea;border-radius:10px;padding:10px;min-height:46px;font-size:15px;font-weight:600;cursor:pointer}
+#pmrb .rb-chk.on{border-color:#E67E22;background:#fff5ea}
+#pmrb .rb-chk input{width:22px;height:22px;margin:0;accent-color:#E67E22;flex:none}
+#pmrb .rb-gen{display:block;width:100%;margin-top:14px;border:0;background:#E67E22;color:#fff;border-radius:12px;padding:15px;font-size:17px;font-weight:800;font-family:inherit}
+#pmrb .rb-gen:disabled{opacity:.6}
+#pmrb .rb-err{color:#c62828;font-weight:700;font-size:14px;margin-top:10px;min-height:18px}
+#pmrb .rb-note{font-size:12.5px;color:#6b7580;text-align:center;margin:10px 0 0}
+#pmrb .rb-outacts{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+#pmrb .rb-outacts button{flex:1 1 30%;border:1.5px solid #1d3557;background:#fff;color:#1d3557;border-radius:10px;padding:11px 6px;font-size:14px;font-weight:700;font-family:inherit;min-height:44px}
+#pmrb .rb-outacts #rbprint{background:#1d3557;color:#fff}
+#pmrb .rb-msg{font-size:14px;font-weight:700;color:#8a5a00;min-height:0;margin:0 0 6px}
+#pmrb .rb-msg.ok{color:#0E6655}
+#pmrb .rb-copyta{width:100%;min-height:200px;font-size:13px;font-family:ui-monospace,Menlo,monospace;margin:4px 0 8px}
+#pmrb .rb-hd h3{margin:6px 0 4px;font-size:19px;color:#1d3557}
+#pmrb .rb-sub{font-size:13px;color:#4b5560;line-height:1.4}
+#pmrb .rb-tot{margin:10px 0 6px;font-size:15px}
+#pmrb .rb-sum{list-style:none;padding:10px 12px;margin:0 0 10px;background:#fff;border:1px solid #e2e6ec;border-radius:10px;font-size:14.5px;line-height:1.55}
+#pmrb .rb-it{font-weight:800}
+#pmrb .rb-group{margin:8px 0 4px}
+#pmrb .rb-gh{font-size:16px;font-weight:800;color:#1d3557;margin:16px 0 6px;border-bottom:2px solid #1d3557;padding-bottom:4px}
+#pmrb .rb-gfull{font-size:12.5px;font-weight:500;color:#6b7580}
+#pmrb .rb-tbl{width:100%;border-collapse:collapse;background:#fff;font-size:13.5px}
+#pmrb .rb-tbl th{background:#eef1f5;text-align:left;font-size:12px;padding:6px;border:1px solid #dde2e8}
+#pmrb .rb-tbl td{padding:6px;border:1px solid #e4e8ee;vertical-align:top}
+#pmrb .rb-tbl tr.bad td.rb-res{color:#a3201a;font-weight:700}
+#pmrb .rb-tbl tr.ok td.rb-res{color:#2e6b12;font-weight:700}
+#pmrb .rb-tbl tr.na td.rb-res{color:#6b7580}
+#pmrb .rb-dt{white-space:nowrap}
+#pmrb .rb-room{border:0;background:#e8eef7;color:#1d3557;font-weight:800;font-size:14px;border-radius:7px;padding:4px 8px;font-family:inherit;min-width:40px}
+#pmrb .rb-none{font-size:14px;color:#6b7580;margin:4px 0}
+@media (min-width:700px){#pmrb .rb-grid{grid-template-columns:repeat(3,1fr)}}
+@media print{
+  body.rb-printing>*:not(#pmrb){display:none!important}
+  body.rb-printing{overflow:visible!important;background:#fff!important}
+  body.rb-printing #pmrb{position:static!important;overflow:visible!important;background:#fff!important;display:block!important}
+  body.rb-printing #pmrb .rb-top,body.rb-printing #pmrb .rb-noprint,body.rb-printing #pmrb #rbsetup{display:none!important}
+  body.rb-printing #pmrb .rb-body{padding:0;max-width:none}
+  body.rb-printing #pmrb .rb-gh{page-break-after:avoid}
+  body.rb-printing #pmrb tr{page-break-inside:avoid}
+  body.rb-printing #pmrb .rb-room{background:none;padding:0}
+  body.rb-printing #pmrb .rb-tbl th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+
+</style>
+</head>
+<body>
+<header>
+  <div class="topline"><a class="home" href="../">← Hotels</a></div>
+  <h1>Comfort Inn River&#x27;s Edge — Room Status</h1>
+  <div class="stamp">Last updated Dec 17, 2026 11:57 AM ET</div>
+  <div class="hdr-acts" role="group" aria-label="Report and PDF">
+    <button class="mi-open" id="miopen" type="button">Report issue</button>
+    <button class="rpt-open" id="rptopen" type="button">Reports</button>
+  </div>
+</header>
+<div class="wrap">
+  <div class="catlbl" id="catlbl">View by category</div>
+  <div class="catbar" id="catbar" role="tablist" aria-label="View by maintenance category"></div>
+  <div class="card legend" id="legO" aria-label="Color key">
+    <div><span class="sw" style="background:#92D050"></span><span><b>Passed</b> – all 32 PM items pass</span></div>
+    <div><span class="sw" style="background:#F8696B"></span><span><b>Needs work</b> – 1+ PM item failed</span></div>
+    <div><span class="sw" style="background:#FFEB84"></span><span><b>In progress</b> – partly inspected</span></div>
+    <div><span class="sw" style="background:#FFFFFF"></span><span><b>White</b> – not inspected on new checklist</span></div>
+    <div style="grid-column:1/-1;color:var(--muted)"><small>Colors use Vince's 32-item PM checklist only. The old Sept–Oct checklist is kept as history in each room.</small></div>
+  </div>
+  <div class="card hide" id="catcard" aria-live="polite">
+    <div class="csum" id="csum"></div>
+    <div class="clegend" id="cleg"></div>
+    <a class="golist" id="golist" href="#clist">See the room list ↓</a>
+  </div>
+  <div class="card" id="sumO">
+    <div class="summary" id="sum"></div>
+    <div class="prog"><span>PM done</span><div class="bar"><i id="pbar"></i></div><b id="ppct"></b></div>
+    <div class="pmper" id="pmper"></div>
+  </div>
+  <div class="tabs" role="tablist" id="floortabs"></div>
+  <div class="tools">
+    <button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="zf" class="fit">Fit</button>
+    <input id="q" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Room #" autocomplete="off" aria-label="Go to room number"><button id="go" class="go">Go</button>
+  </div>
+  <div class="hint">Tap a room or a highlighted common area for details · pinch or drag the map to zoom / move</div>
+  <div id="mapbox"><svg id="map" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="card hide" id="calist" style="margin-top:10px"></div>
+  <div class="card hide" id="clist" style="margin-top:10px"></div>
+</div>
+<footer>Room colors come only from Vince's 32-item Preventive Maintenance checklist (live inspections). Every room needs the PM checklist once per 6-month period (all rooms share the same due date). The old 10-item Room Needs checklist (Sept–Oct) is shown in each room as history only. Past issues come from the maintenance log (Room History sheet; names removed). Common areas (lobby, pool, laundry, elevator…) are highlighted when the log has entries for them: red outline = still open in the log, amber = past issues only. Category view: Open = a Room Needs item in that category not Done; Past only = nothing open now but logged before (or fixed today). Maintenance issue reports are sent by email to be logged to the room. Built from Comfort_Inn_Room_Needs.xlsx.</footer>
+<div id="ov"></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-hidden="true"><div class="grab"></div><div id="sc"></div></div>
+<div id="miov"></div>
+<div id="mi" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="mih">
+  <div class="grab"></div>
+  <div class="sh-head"><div><h2 id="mih">Maintenance issues</h2><span class="tc">Report an issue</span></div><button class="x" id="mix" type="button" aria-label="Close">×</button></div>
+  <form id="miform" novalidate>
+    <label class="f" for="miroom">Room <i>*</i></label>
+    <select id="miroom" required></select>
+    <label class="f" for="micat">Category <i>*</i></label>
+    <select id="micat" required></select>
+    <label class="f" for="midesc">Description <i>*</i></label>
+    <textarea id="midesc" required maxlength="1000" placeholder="What's wrong? e.g. toilet runs constantly" autocapitalize="sentences"></textarea>
+    <div class="mi-pv">Please don't include guest or staff names.</div>
+    <label class="f">Urgency</label>
+    <div class="seg" role="radiogroup" aria-label="Urgency">
+      <label><input type="radio" name="miurg" value="Normal" checked><span>Normal</span></label>
+      <label><input type="radio" name="miurg" value="Urgent" class="u"><span>Urgent</span></label>
+    </div>
+    <div class="mi-err" id="mierr"></div>
+    <button class="mi-send" id="misend" type="submit">Send report by email</button>
+    <div class="mi-note">This opens your email app. Hit send and it gets logged to the room.</div>
+    <div class="mi-ok" id="miok"></div>
+  </form>
+</div>
+<div id="rpov"></div>
+<div id="rp" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="rph">
+  <div class="grab"></div>
+  <div class="sh-head"><div><h2 id="rph">Reports</h2><span class="tc">Official PDF</span></div><button class="x" id="rpx" type="button" aria-label="Close">×</button></div>
+  <div class="rp-sec">Include</div>
+  <div class="rp-opts" id="rpoverall">
+    <label class="rp-row"><input type="checkbox" id="rpfull" checked><span><b>Overall condition</b><small>Vince's PM checklist: Passed / Needs work / Not inspected + PM due</small></span></label>
+  </div>
+  <div class="rp-sec">Categories</div>
+  <div class="rp-tools">
+    <button type="button" id="rpselall">Select all</button>
+    <button type="button" id="rpclear">Clear</button>
+  </div>
+  <div class="rp-opts" id="rpcats"></div>
+  <div class="rp-err" id="rperr"></div>
+  <div class="rp-acts">
+    <button type="button" class="rp-pdf" id="rppdf">Download PDF</button>
+    <div class="row">
+      <button type="button" class="rp-print" id="rpprint">Print</button>
+      <button type="button" class="rp-email" id="rpemail">Email</button>
+    </div>
+  </div>
+  <div class="rp-note">Download PDF is the official document. Email opens your mail app with a short summary — attach the PDF before sending. Print uses the same letterhead (Save as PDF works too).</div>
+  <div class="rp-ok" id="rpok"></div>
+</div>
+<script>
+const DATA = {"cats":[{"k":"pm","label":"PM check","h":"Preventive Maintenance","kind":"pm","labels":{"o":"Needs work","p":"—","c":"Passed","u":"Not checked"},"legend":{"o":"one or more checks failed","p":"","c":"all checks passed","u":"not inspected yet"}},{"k":"mold","label":"Mold/Odor","h":"Mold/Odor/Moisture"},{"k":"plumbing","label":"Plumbing","h":"Plumbing"},{"k":"door","label":"Door/Lock","h":"Door/Lock"},{"k":"bath","label":"Bathroom fixtures","h":"Bathroom fixtures"},{"k":"electrical","label":"Electrical","h":"Electrical/Lighting"},{"k":"tv","label":"TV","h":"TV"},{"k":"ptac","label":"PTAC","h":"PTAC/HVAC"},{"k":"furniture","label":"Furniture","h":"Furniture"},{"k":"pests","label":"Pests","h":"Pests"},{"k":"carpet","label":"Carpet","h":"Carpet/Flooring"},{"k":"walls","label":"Walls","h":"Walls/Ceiling/Windows"},{"k":"phone","label":"Phone","h":"Phone"},{"k":"curtains","label":"Curtains","h":"Curtains"},{"k":"closet","label":"Closet door","h":"Closet door"},{"k":"appliances","label":"Appliances","h":"Appliances"},{"k":"hairdryer","label":"Hair dryer","h":"Hair dryer"},{"k":"other","label":"Other","h":"Other"}],"W":28,"H":112,"mi":{"to":["brad.mosbarger85","gmail.com"],"other":"Common area / other","cats":["Plumbing","Mold/Odor","Door/Lock","Bathroom fixtures","Electrical","TV","PTAC","Furniture","Pests","Carpet","Walls","Phone","Curtains","Closet door","Appliances","Hair dryer","Shower caddy","Lotion dispenser","Other"],"tag":"CI Maintenance"},"report":{"name":"Comfort Inn River's Edge","legal":"Comfort Inn River's Edge","address":"132 N Main St, Huron, OH 44839","company":"Lodging LLC","company_loc":"Huron, Ohio","tag":"CI Report","file_prefix":"CI"},"floors":{"1":[{"kind":"title","label":"First Floor","x":3,"y":0,"w":22,"h":5},{"kind":"area","label":"Pool","x":2,"y":6,"w":24,"h":7,"vertical":false},{"kind":"room","room":117,"x":2,"y":14,"w":12,"h":6},{"kind":"room","room":115,"x":2,"y":20,"w":12,"h":6},{"kind":"room","room":113,"x":2,"y":26,"w":12,"h":6},{"kind":"room","room":111,"x":2,"y":32,"w":12,"h":6},{"kind":"room","room":109,"x":2,"y":38,"w":12,"h":6},{"kind":"room","room":107,"x":2,"y":44,"w":12,"h":6},{"kind":"room","room":105,"x":2,"y":50,"w":12,"h":6},{"kind":"room","room":103,"x":2,"y":56,"w":12,"h":6},{"kind":"room","room":101,"x":2,"y":62,"w":12,"h":6},{"kind":"area","label":"Mtg Room","x":2,"y":68,"w":12,"h":6,"vertical":false},{"kind":"area","label":"Men's Room","x":2,"y":80,"w":12,"h":6,"vertical":false},{"kind":"area","label":"Ladies' Room","x":2,"y":86,"w":12,"h":6,"vertical":false},{"kind":"room","room":116,"x":14,"y":14,"w":12,"h":6},{"kind":"room","room":114,"x":14,"y":20,"w":12,"h":6},{"kind":"area","label":"Stairs","x":14,"y":26,"w":12,"h":6,"vertical":false},{"kind":"room","room":112,"x":14,"y":32,"w":12,"h":6},{"kind":"room","room":110,"x":14,"y":38,"w":12,"h":6},{"kind":"room","room":108,"x":14,"y":44,"w":12,"h":6},{"kind":"room","room":106,"x":14,"y":50,"w":12,"h":6},{"kind":"room","room":104,"x":14,"y":56,"w":12,"h":6},{"kind":"room","room":102,"x":14,"y":62,"w":12,"h":6},{"kind":"area","label":"Lobby","x":14,"y":68,"w":12,"h":12,"vertical":false},{"kind":"area","label":"Front Desk","x":14,"y":80,"w":12,"h":6,"vertical":false},{"kind":"area","label":"Breakfast Room","x":2,"y":95,"w":12,"h":9,"vertical":false},{"kind":"area","label":"Vending","x":10,"y":92,"w":4,"h":3,"vertical":false},{"kind":"area","label":"Stairs","x":8,"y":105,"w":12,"h":5,"vertical":false}],"2":[{"kind":"title","label":"Second Floor","x":3,"y":0,"w":22,"h":5},{"kind":"room","room":225,"x":2,"y":6,"w":12,"h":6},{"kind":"room","room":223,"x":2,"y":12,"w":12,"h":6},{"kind":"room","room":221,"x":2,"y":18,"w":12,"h":6},{"kind":"room","room":219,"x":2,"y":24,"w":12,"h":6},{"kind":"room","room":217,"x":2,"y":30,"w":12,"h":6},{"kind":"room","room":215,"x":2,"y":36,"w":12,"h":6},{"kind":"room","room":213,"x":2,"y":42,"w":12,"h":6},{"kind":"room","room":211,"x":2,"y":48,"w":12,"h":6},{"kind":"room","room":209,"x":2,"y":54,"w":12,"h":6},{"kind":"room","room":207,"x":2,"y":60,"w":12,"h":6},{"kind":"room","room":205,"x":2,"y":66,"w":12,"h":6},{"kind":"room","room":203,"x":2,"y":72,"w":12,"h":6},{"kind":"room","room":201,"x":2,"y":78,"w":12,"h":6},{"kind":"area","label":"Stairs","x":14,"y":6,"w":12,"h":6,"vertical":false},{"kind":"room","room":222,"x":14,"y":12,"w":12,"h":6},{"kind":"room","room":220,"x":14,"y":18,"w":12,"h":6},{"kind":"room","room":218,"x":14,"y":24,"w":12,"h":6},{"kind":"room","room":216,"x":14,"y":30,"w":12,"h":6},{"kind":"room","room":214,"x":14,"y":36,"w":12,"h":6},{"kind":"room","room":212,"x":14,"y":42,"w":12,"h":6},{"kind":"room","room":210,"x":14,"y":48,"w":12,"h":6},{"kind":"room","room":208,"x":14,"y":54,"w":12,"h":6},{"kind":"room","room":206,"x":14,"y":60,"w":12,"h":6},{"kind":"area","label":"Vending","x":14,"y":66,"w":12,"h":6,"vertical":false},{"kind":"room","room":204,"x":14,"y":72,"w":12,"h":6},{"kind":"room","room":202,"x":14,"y":78,"w":12,"h":6},{"kind":"area","label":"Stairs","x":8,"y":85,"w":12,"h":5,"vertical":false}],"3":[{"kind":"title","label":"Third Floor","x":3,"y":0,"w":22,"h":5},{"kind":"room","room":325,"x":2,"y":6,"w":12,"h":6},{"kind":"room","room":323,"x":2,"y":12,"w":12,"h":6},{"kind":"room","room":321,"x":2,"y":18,"w":12,"h":6},{"kind":"room","room":319,"x":2,"y":24,"w":12,"h":6},{"kind":"room","room":317,"x":2,"y":30,"w":12,"h":6},{"kind":"room","room":315,"x":2,"y":36,"w":12,"h":6},{"kind":"room","room":313,"x":2,"y":42,"w":12,"h":6},{"kind":"room","room":311,"x":2,"y":48,"w":12,"h":6},{"kind":"room","room":309,"x":2,"y":54,"w":12,"h":6},{"kind":"room","room":307,"x":2,"y":60,"w":12,"h":6},{"kind":"room","room":305,"x":2,"y":66,"w":12,"h":6},{"kind":"room","room":303,"x":2,"y":72,"w":12,"h":6},{"kind":"room","room":301,"x":2,"y":78,"w":12,"h":6},{"kind":"area","label":"Stairs","x":14,"y":6,"w":12,"h":6,"vertical":false},{"kind":"room","room":322,"x":14,"y":12,"w":12,"h":6},{"kind":"room","room":320,"x":14,"y":18,"w":12,"h":6},{"kind":"room","room":318,"x":14,"y":24,"w":12,"h":6},{"kind":"room","room":316,"x":14,"y":30,"w":12,"h":6},{"kind":"room","room":314,"x":14,"y":36,"w":12,"h":6},{"kind":"room","room":312,"x":14,"y":42,"w":12,"h":6},{"kind":"room","room":310,"x":14,"y":48,"w":12,"h":6},{"kind":"room","room":308,"x":14,"y":54,"w":12,"h":6},{"kind":"room","room":306,"x":14,"y":60,"w":12,"h":6},{"kind":"area","label":"Vending","x":14,"y":66,"w":12,"h":6,"vertical":false},{"kind":"room","room":304,"x":14,"y":72,"w":12,"h":6},{"kind":"room","room":302,"x":14,"y":78,"w":12,"h":6},{"kind":"area","label":"Stairs","x":8,"y":85,"w":12,"h":5,"vertical":false}]},"areas":{},"rooms":{"101":{"n":101,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"102":{"n":102,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"103":{"n":103,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"104":{"n":104,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"105":{"n":105,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"106":{"n":106,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"107":{"n":107,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"108":{"n":108,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"109":{"n":109,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"110":{"n":110,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"111":{"n":111,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"112":{"n":112,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"113":{"n":113,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"114":{"n":114,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"115":{"n":115,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"116":{"n":116,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"117":{"n":117,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"201":{"n":201,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"202":{"n":202,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"203":{"n":203,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"204":{"n":204,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"205":{"n":205,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"206":{"n":206,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"207":{"n":207,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"208":{"n":208,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"209":{"n":209,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"210":{"n":210,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"211":{"n":211,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"212":{"n":212,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"213":{"n":213,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"214":{"n":214,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"215":{"n":215,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"216":{"n":216,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"217":{"n":217,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"218":{"n":218,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"219":{"n":219,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"220":{"n":220,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"221":{"n":221,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"222":{"n":222,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"223":{"n":223,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"225":{"n":225,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"301":{"n":301,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"302":{"n":302,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"303":{"n":303,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"304":{"n":304,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"305":{"n":305,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"306":{"n":306,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"307":{"n":307,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"308":{"n":308,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"309":{"n":309,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"310":{"n":310,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"311":{"n":311,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"312":{"n":312,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"313":{"n":313,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"314":{"n":314,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"315":{"n":315,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"316":{"n":316,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"317":{"n":317,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"318":{"n":318,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"319":{"n":319,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"320":{"n":320,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"321":{"n":321,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"322":{"n":322,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"323":{"n":323,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}},"325":{"n":325,"type":"","status":"","done":0,"total":10,"need":[],"fixed":[],"blank":[],"notes":"","hist":[],"rep":"","pm":{"s":"u","date":"","notes":"","fails":[],"items":{},"npass":0,"nfail":0,"nblank":0},"cs":{"mold":["u","",0,""],"plumbing":["u","",0,""],"door":["u","",0,""],"bath":["u","",0,""],"electrical":["u","",0,""],"tv":["u","",0,""],"ptac":["u","",0,""],"furniture":["u","",0,""],"pests":["u","",0,""],"carpet":["u","",0,""],"walls":["u","",0,""],"phone":["u","",0,""],"curtains":["u","",0,""],"closet":["u","",0,""],"appliances":["u","",0,""],"hairdryer":["u","",0,""],"other":["u","",0,""],"pm":["u","",0,""]}}},"pm":{"api":"https://qi-pm-api.brad-mosbarger85.workers.dev","items":[{"key":"latch","section":"Doors","short":"Latch/closer","full":"Test door latch and automatic closer"},{"key":"door_lights","section":"Doors","short":"Door lights","full":"Look for flashing yellow lights (batteries)"},{"key":"sink_faucet","section":"Bathroom","short":"Sink faucet","full":"Check sink faucet tightness and look for leaks"},{"key":"sink_drain","section":"Bathroom","short":"Sink drain","full":"Inspect sink drain, snake as needed"},{"key":"under_sink","section":"Bathroom","short":"Under sink","full":"Check under sink for leaks and water damage"},{"key":"toilet_flush","section":"Bathroom","short":"Toilet flush","full":"Flush toilet and verify normal operation"},{"key":"toilet_base","section":"Bathroom","short":"Toilet base","full":"Check toilet base for movement or leaks"},{"key":"supply_shutoff","section":"Bathroom","short":"Supply shutoff","full":"Inspect supply line shut off"},{"key":"diverter","section":"Bathroom","short":"Diverter","full":"Test shower and tub faucet diverter"},{"key":"showerhead","section":"Bathroom","short":"Showerhead","full":"Check showerhead for leaks or buildup"},{"key":"tub_drain","section":"Bathroom","short":"Tub drain","full":"Verify shower/tub drains properly"},{"key":"caulk","section":"Bathroom","short":"Caulk","full":"Inspect caulking around tub, shower, sink, toilet"},{"key":"grout","section":"Bathroom","short":"Grout/tile","full":"Check grout and tile for cracks"},{"key":"tub_surface","section":"Bathroom","short":"Tub surface","full":"Inspect tub surface for chips, stains, slip problems (paint as necessary)"},{"key":"mold","section":"Bathroom","short":"Mold/mildew","full":"Check for mold/mildew on walls and ceilings"},{"key":"curtain","section":"Bathroom","short":"Shower curtain","full":"Verify shower curtain works properly"},{"key":"vanity","section":"Bathroom","short":"Mirror/vanity","full":"Inspect mirror, vanity, countertop"},{"key":"exhaust_fan","section":"Bathroom","short":"Exhaust fan","full":"Verify exhaust fan operates properly"},{"key":"exhaust_grill","section":"Bathroom","short":"Fan grill","full":"Clean exhaust fan grill"},{"key":"hair_dryer","section":"Bathroom","short":"Hair dryer","full":"Check hair dryer"},{"key":"furniture","section":"Furniture & fixtures","short":"Furniture/hw","full":"Tighten loose furniture, handles, and hardware"},{"key":"desk_closet","section":"Furniture & fixtures","short":"Desk/closet","full":"Inspect desk, nightstands, drawers, and closet"},{"key":"lamps","section":"Furniture & fixtures","short":"Lamps/shades","full":"Inspect floor lamp, desk lamp, and nightstand lamp and shades"},{"key":"luggage_iron","section":"Furniture & fixtures","short":"Luggage/iron","full":"Check luggage rack and ironing equipment"},{"key":"walls_base","section":"Furniture & fixtures","short":"Walls/base","full":"Inspect and repair wallpaper, paint, carpet base damage"},{"key":"carpet","section":"Furniture & fixtures","short":"Carpet","full":"Carpet (stains, tears, seams, loose edges)"},{"key":"blinds","section":"Furniture & fixtures","short":"Blinds/curtains","full":"Check blinds/curtains for normal operation"},{"key":"windows","section":"Furniture & fixtures","short":"Windows","full":"Windows (seals, condensation/moisture, glass, locks, screens)"},{"key":"switches","section":"Electrical","short":"Switches/outlets","full":"Check all switches, lightbulbs, and outlets"},{"key":"cover_plates","section":"Electrical","short":"Cover plates","full":"Check cover plates for damage or stain"},{"key":"phone","section":"Electrical","short":"Phone","full":"Check phone for dial tone"},{"key":"ptac","section":"HVAC","short":"PTAC","full":"PTAC (filter, coils, drain, heat/cool works)"}],"map":"https://mossman85.github.io/qi-rooms-xe2raa/quality-inn/","hotel":"ci","cycle":{"anchor":"2026-11-01","months":6,"due_soon_days":30,"_note":"Shared PM cycle for every room in both hotels. Periods start on the anchor and every 'months' after (Nov 1 / May 1). Change the anchor here, then run map/publish.sh."},"hotels":{"qi":{"name":"Quality Inn","rooms":[101,102,103,104,105,106,107,108,109,110,111,113,116,117,118,119,120,121,122,123,124,125,126,127,128,129,130,131,132,133,134,135,136,137,138,139,140,141,142,143,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,219,220,221,222,223,224,225,226,227,228,229,230,231,232,233,235,236,237,238,239,240,241,242,243,244,245,246,247,248,249]},"sh":{"name":"SpringHill Suites","rooms":[114,115,116,117,118,119,120,121,122,123,124,125,126,127,200,201,202,203,204,205,206,207,208,210,211,212,213,214,215,216,217,218,219,220,221,222,223,224,225,226,227,300,301,302,303,304,305,306,307,308,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325,326,327,400,401,402,403,404,405,406,407,408,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427]},"ci":{"name":"Comfort Inn River's Edge","rooms":[101,102,103,104,105,106,107,108,109,110,111,112,113,114,115,116,117,201,202,203,204,205,206,207,208,209,210,211,212,213,214,215,216,217,218,219,220,221,222,223,225,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,325]}}}};
+(function(){
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+const COL={Perfect:"#92D050",Good:"#FFEB84",Bad:"#F8696B","":"#FFFFFF"};
+const NAME={Perfect:"Perfect",Good:"Good",Bad:"Bad","":"Not checked"};
+const rooms=DATA.rooms, W=DATA.W, H=DATA.H, AREAS=DATA.areas||{};
+function aState(a){return a.open?"o":(a.hist.length?"p":"c");}
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let floor=1, u=0, selected=null, selArea=null;
+const FLOOR_NUMS=Object.keys(DATA.floors).map(Number).sort((a,b)=>a-b);
+// ---- category view ----
+const CATS=DATA.cats||[], CATBY={}; CATS.forEach(c=>CATBY[c.k]=c);
+const CCOL={o:"#F8696B",p:"#FFC24D",c:"#92D050",u:"url(#hatch)"};
+const CSW={o:"background:#F8696B",p:"background:#FFC24D",c:"background:#92D050",u:""};
+const CNAME={o:"Open",p:"Past only",c:"Clean",u:"Not checked"};
+function cnames(c){return (c&&c.labels)||CNAME;}
+function clegTxt(c,k){const d={o:"not done yet",p:"in log before",c:"checked, none logged",u:"no history"}; return ((c&&c.legend)||d)[k]||"";}
+function isPm(c){return !!(c&&c.kind==="pm");}
+let cat=null;   // null = Overall
+function cs(r,k){return (r&&r.cs&&r.cs[k])||["u","",0,""];}
+// Overall status = Vince's PM checklist ONLY (old 10-item Room Needs checklist is history, never pass/fail).
+const NITEMS=((DATA.pm&&DATA.pm.items)||[]).length||30;
+const PMC=Object.assign({anchor:"2026-11-01",months:6,due_soon_days:30},(DATA.pm&&DATA.pm.cycle)||{});
+const NCOL={c:"#92D050",o:"#F8696B",i:"#FFEB84",u:"#FFFFFF"};
+const NNAME={c:"Passed",o:"Needs work",i:"In progress",u:"Not inspected (new checklist)"};
+function etToday(){try{return new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());}catch(e){return new Date().toISOString().slice(0,10);}}
+function addMo(iso,m){const p=iso.split("-").map(Number); return new Date(Date.UTC(p[0],p[1]-1+m,p[2])).toISOString().slice(0,10);}
+function addDay(iso,d){const p=iso.split("-").map(Number); return new Date(Date.UTC(p[0],p[1]-1,p[2]+d)).toISOString().slice(0,10);}
+function pmPeriod(){const t=etToday(), m=+PMC.months||6; let s=PMC.anchor, g=0;
+  while(addMo(s,m)<=t&&g++<400) s=addMo(s,m); while(s>t&&g++<800) s=addMo(s,-m);
+  const due=addMo(s,m), days=Math.round((Date.parse(due)-Date.parse(t))/864e5);
+  return {start:s,end:addDay(due,-1),due,days,soon:days<=(+PMC.due_soon_days||30)};}
+const PER=pmPeriod();
+function pmc(r){const p=r&&r.pm; if(!p) return {np:0,nf:0,nb:NITEMS,date:""};
+  return {np:p.npass||0,nf:p.nfail||0,nb:(p.nblank!=null?p.nblank:NITEMS),date:p.date||""};}
+function nst(r){const c=pmc(r); if(c.nf>0) return "o"; if(c.np>=NITEMS&&c.nb===0) return "c"; if(c.np>0) return "i"; return "u";}
+function pmDone(r){const c=pmc(r); return c.nb===0&&(c.np+c.nf)>=NITEMS&&!!c.date&&c.date>=PER.start;}
+function pmLine(r){const c=pmc(r);
+  if(pmDone(r)) return {ok:true,t:"PM done this period ✓ (inspected "+fmtD(c.date)+") · next due "+fmtD(PER.due)};
+  if(c.np+c.nf>0&&c.date>=PER.start) return {ok:false,t:"PM in progress ("+(c.np+c.nf)+"/"+NITEMS+" checked) · due "+fmtD(PER.due)};
+  return {ok:false,t:"PM not done this period · due "+fmtD(PER.due)+(PER.soon?" (due soon)":"")};}
+function fill(r){ if(!cat) return NCOL[nst(r)]; return CCOL[cs(r,cat.k)[0]]; }
+function ccount(k){const c={o:0,p:0,c:0,u:0}; Object.values(rooms).forEach(r=>c[cs(r,k)[0]]++); return c;}
+function hmatch(x,c){return x[1]===c.h||(x[3]||"").split("; ").indexOf(c.h)>=0;}
+
+// ---- summary (Vince's PM checklist + shared 6-month PM cycle) ----
+$("floortabs").innerHTML=FLOOR_NUMS.map(f=>`<button id="t${f}" role="tab" data-f="${f}">Floor ${f}<small id="s${f}"></small></button>`).join("");
+function renderOverall(){
+  const all=Object.values(rooms), c={c:0,o:0,i:0,u:0}; all.forEach(r=>c[nst(r)]++);
+  const done=all.filter(pmDone).length, pct=all.length?Math.round(1000*done/all.length)/10:0;
+  $("sum").innerHTML=[["c","Passed"],["o","Needs work"],["i","In progress"],["u","Not inspected"]]
+    .map(([k,l])=>`<div style="background:${NCOL[k]}"><div class="n">${c[k]}</div><div class="l">${l}</div></div>`).join("");
+  $("pbar").style.width=pct+"%"; $("ppct").textContent=done+"/"+all.length;
+  $("ppct").title=done+" of "+all.length+" rooms have a complete PM inspection this period";
+  const pe=$("pmper");
+  if(pe){ pe.className="pmper"+(PER.soon&&done<all.length?" soon":"");
+    pe.innerHTML=`<b>PM due ${fmtD(PER.due)}</b> for every room (period ${fmtD(PER.start)}–${fmtD(PER.end)}, ${PER.days} day${PER.days===1?"":"s"} left)${PER.soon&&done<all.length?" · <b>Due soon</b>":""}<br>${done} done · ${all.length-done} not done this period`; }
+  FLOOR_NUMS.forEach(f=>{
+    const rs=all.filter(r=>Math.floor(r.n/100)===f);
+    const s=$("s"+f); if(!s) return;
+    const dn=rs.filter(pmDone).length, nw=rs.filter(r=>nst(r)==="o").length;
+    s.dataset.o=dn+"/"+rs.length+" PM done · "+nw+" need work";
+    if(!cat) s.textContent=s.dataset.o;
+  });
+}
+renderOverall();
+
+// ---- drawing ----
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;}
+function fitText(t,txt,fs,maxw){ t.textContent=txt; if(txt.length*fs*0.62>maxw){t.setAttribute("textLength",maxw);t.setAttribute("lengthAdjust","spacingAndGlyphs");} }
+function draw(){
+  const svg=$("map"); svg.innerHTML=""; svg.setAttribute("viewBox",`-0.3 -0.3 ${W+0.6} ${H+0.6}`);
+  const items=DATA.floors[floor];
+  const defs=el("defs",{},svg), pat=el("pattern",{id:"hatch",width:.9,height:.9,patternUnits:"userSpaceOnUse",patternTransform:"rotate(45)"},defs);
+  el("rect",{width:.9,height:.9,fill:"#ffffff"},pat); el("rect",{width:.32,height:.9,fill:"#b9c0c8"},pat);
+  items.forEach(it=>{
+    if(it.kind==="line"){el("line",{x1:it.x1,y1:it.y1,x2:it.x2,y2:it.y2,stroke:"#46505a","stroke-width":.12},svg);return;}
+    if(it.kind==="title"){const g=el("g",{class:"ttl"},svg);el("rect",{x:it.x,y:it.y,width:it.w,height:it.h},g);
+      const t=el("text",{x:it.x+it.w/2,y:it.y+it.h/2,"font-size":2.1},g);t.textContent=it.label;return;}
+    if(it.kind==="area"){
+      const A=it.ca&&AREAS[it.ca];
+      const g=el("g",{class:"area"+(A?" ca ca-"+aState(A):"")},svg);
+      if(A){g.setAttribute("data-ca",it.ca);g.setAttribute("role","button");g.setAttribute("aria-label",A.label+" (common area)");}
+      if(it.poly) el("path",{d:"M"+it.poly.map(p=>p.join(" ")).join(" L")+" Z"},g);
+      else el("rect",{x:it.x,y:it.y,width:it.w,height:it.h},g);
+      const cx=it.x+it.w/2, cy=it.y+it.h/2;
+      const vert=it.vertical && it.h>it.w;
+      const avail=(vert?it.h:it.w)-0.5, cross=(vert?it.w:it.h);
+      let fs=Math.min(1.05, cross*0.55, 1.2);
+      if(it.label.length*fs*0.58>avail) fs=Math.max(0.55,avail/(it.label.length*0.58));
+      const t=el("text",{class:"alb",x:cx,y:cy,"font-size":fs},g);
+      if(vert) t.setAttribute("transform",`rotate(90 ${cx} ${cy})`);
+      t.textContent=it.label;
+      if(A){ const n=A.open||A.hist.length, rr=Math.min(.75,Math.min(it.w,it.h)*0.2), bx=it.x+it.w-rr-.15, by=it.y+rr+.15;
+        const b=el("g",{class:"cab"},g); el("circle",{cx:bx,cy:by,r:rr,fill:A.open?"#c62828":"#a67700"},b);
+        const bt=el("text",{x:bx,y:by,"font-size":rr*1.15},b); bt.textContent=n>99?"99+":n;
+        if(selArea===it.ca) g.classList.add("sel"); }
+      return;
+    }
+    // room
+    const r=rooms[it.room]||{n:it.room,type:"?",status:"",missing:true};
+    const g=el("g",{class:"room",id:"r"+it.room,"data-room":it.room,role:"button","aria-label":"Room "+it.room},svg);
+    el("rect",{x:it.x+.04,y:it.y+.04,width:it.w-.08,height:it.h-.08,rx:.18,fill:fill(r)},g);
+    const cx=it.x+it.w/2, cy=it.y+it.h/2, maxw=it.w-0.5;
+    const tall=it.h>it.w;
+    const numfs=tall?1.45:1.35, typfs=tall?1.0:0.95;
+    let lines=[r.type];
+    if(tall && r.type.length*typfs*0.62>maxw && r.type.includes(" ")) lines=r.type.split(/\s+/);
+    if(tall){
+      const tot=numfs+ lines.length*typfs*1.15 + .35;
+      let y=cy-tot/2+numfs/2;
+      const tn=el("text",{class:"lbl",x:cx,y:y,"font-size":numfs},g); tn.textContent=it.room;
+      y+=numfs/2+.35+typfs*0.6;
+      lines.forEach(L=>{const tt=el("text",{class:"typ",x:cx,y:y,"font-size":typfs},g);fitText(tt,L,typfs,maxw);y+=typfs*1.15;});
+    }else{
+      const tn=el("text",{class:"lbl",x:cx,y:cy-.78,"font-size":numfs},g); tn.textContent=it.room;
+      const tt=el("text",{class:"typ",x:cx,y:cy+.95,"font-size":typfs},g); fitText(tt,r.type,typfs,maxw);
+    }
+    if(selected===it.room) g.classList.add("sel");
+  });
+  applyZoom();
+}
+function fitU(){const box=$("mapbox");return Math.max(3,(box.clientWidth-16)/(W+0.6));}
+function applyZoom(keep){
+  const svg=$("map"); svg.setAttribute("width",Math.round((W+0.6)*u)); svg.setAttribute("height",Math.round((H+0.6)*u));
+}
+function setZoom(nu,fx,fy){
+  const box=$("mapbox"); const old=u;
+  nu=Math.max(fitU(),Math.min(40,nu));
+  // keep the point under (fx,fy) fixed
+  const rect=box.getBoundingClientRect();
+  if(fx===undefined){fx=rect.left+box.clientWidth/2; fy=rect.top+box.clientHeight/2;}
+  const px=box.scrollLeft+fx-rect.left-8, py=box.scrollTop+fy-rect.top-8;
+  u=nu; applyZoom();
+  box.scrollLeft=px*(u/old)-(fx-rect.left-8); box.scrollTop=py*(u/old)-(fy-rect.top-8);
+}
+function defaultU(){return Math.max(fitU(),10);}
+
+// ---- pinch zoom inside the map (iOS/Android) ----
+(function(){
+  const box=$("mapbox"); let d0=0,u0=0;
+  const dist=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);
+  box.addEventListener("touchstart",e=>{if(e.touches.length===2){d0=dist(e.touches);u0=u;}},{passive:true});
+  box.addEventListener("touchmove",e=>{if(e.touches.length===2&&d0){e.preventDefault();
+    const mx=(e.touches[0].clientX+e.touches[1].clientX)/2,my=(e.touches[0].clientY+e.touches[1].clientY)/2;
+    setZoom(u0*dist(e.touches)/d0,mx,my);}},{passive:false});
+  box.addEventListener("touchend",e=>{if(e.touches.length<2)d0=0;},{passive:true});
+  // Safari gesture events (prevent page zoom while pinching the map)
+  ["gesturestart","gesturechange"].forEach(n=>box.addEventListener(n,e=>e.preventDefault(),{passive:false}));
+  box.addEventListener("wheel",e=>{if(e.ctrlKey){e.preventDefault();setZoom(u*Math.exp(-e.deltaY/200),e.clientX,e.clientY);}},{passive:false});
+})();
+$("zi").onclick=()=>setZoom(u*1.3); $("zo").onclick=()=>setZoom(u/1.3); $("zf").onclick=()=>setZoom(fitU());
+
+// ---- tabs ----
+function setFloor(f,noHash){
+  floor=f;
+  document.querySelectorAll("#floortabs button").forEach(b=>{
+    const on=+b.dataset.f===f; b.classList.toggle("on",on); b.setAttribute("aria-selected",on);
+  });
+  draw(); $("mapbox").scrollLeft=0; $("mapbox").scrollTop=0;
+}
+$("floortabs").addEventListener("click",e=>{const b=e.target.closest("button[data-f]"); if(b) setFloor(+b.dataset.f);});
+
+// ---- popup ----
+const HSHOW=5;
+const HPBAR=`<div class="hpbar"><button class="hp-pdf" id="hppdf" type="button">📄 History PDF</button><button class="hp-prt" id="hpprt" type="button">🖨 Print history</button></div><div class="hpstat" id="hpstat" role="status"></div>`;
+function fmtD(iso){if(!iso)return "Undated";const [y,m,d]=iso.split("-");return (+m)+"/"+(+d)+"/"+y.slice(2);}
+function histHtml(r){
+  const hs=r.hist||[];
+  const catTag=x=>esc(x[1])+(x[3]?" + "+esc(x[3]):"");
+  if(cat&&!isPm(cat)){
+    const nh=hs.filter(x=>hmatch(x,cat)).length;
+    let h=`<div class="sec"><h3>Past issues <span class="hcount">· ${nh} ${esc(cat.label)} of ${hs.length} in maintenance log</span></h3>`;
+    if(r.rep) h+=`<div class="rep">⚠ Repeat problem: ${esc(r.rep)}</div>`;
+    if(!hs.length) return h+`<div class="none">No past issues in the maintenance log</div></div>`;
+    if(!nh) h+=`<div class="none">No ${esc(cat.label)} issues in the maintenance log</div>`;
+    h+=`<ul class="hist cat" id="hlist">`+hs.map(x=>`<li class="${hmatch(x,cat)?"hit":""}"><div class="hd"><b>${fmtD(x[0])}</b><span class="cat">${catTag(x)}</span></div><div class="tx">${esc(x[2])}</div></li>`).join("")+`</ul>`;
+    if(hs.length>nh) h+=`<button class="showall" id="sall" data-on="Show only ${esc(cat.label)}" data-off="Show all ${hs.length} past issues">Show all ${hs.length} past issues</button>`;
+    return h+`</div>`;
+  }
+  let h=`<div class="sec"><h3>Past issues <span class="hcount">· ${hs.length? hs.length+" in maintenance log":"none logged"}</span></h3>`;
+  if(r.rep) h+=`<div class="rep">⚠ Repeat problem: ${esc(r.rep)}</div>`;
+  if(!hs.length){ return h+`<div class="none">No past issues in the maintenance log</div></div>`; }
+  h+=`<ul class="hist" id="hlist">`+hs.map((x,i)=>`<li class="${i>=HSHOW?"more":""}"><div class="hd"><b>${fmtD(x[0])}</b><span class="cat">${catTag(x)}</span></div><div class="tx">${esc(x[2])}</div></li>`).join("")+`</ul>`;
+  if(hs.length>HSHOW) h+=`<button class="showall" id="sall" data-on="Show fewer" data-off="Show all ${hs.length} past issues">Show all ${hs.length} past issues</button>`;
+  return h+`</div>`;
+}
+function li(ic,a,b){return `<li><span class="ic">${ic}</span><span><b>${esc(a)}</b>${b?": "+esc(b):""}</span></li>`;}
+function openRoom(n){
+  const r=rooms[n]; if(!r) return false;
+  const f=Math.floor(n/100); if(f!==floor) setFloor(f);
+  selected=n; selArea=null; document.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));
+  const g=$("r"+n); if(g) g.classList.add("sel");
+  let h=`<div class="sh-head"><div><h2>Room ${r.n}</h2><span class="tc">${esc(r.type||"—")}</span></div><button class="x" id="xc" aria-label="Close">×</button></div>`;
+  const ns=nst(r), pcn=pmc(r), pl=pmLine(r);
+  h+=`<div class="meta"><span class="badge" style="background:${NCOL[ns]}">${NNAME[ns]}</span><span class="cnt">${pcn.np+pcn.nf}/${NITEMS} PM items checked</span></div>`;
+  h+=`<div class="pmln${pl.ok?" ok":""}">${esc(pl.t)}</div>`;
+  let oldH="";
+  if(r.status){ oldH+=`<div class="notes">Old 10-item checklist: ${r.done}/${r.total} done (${esc(NAME[r.status])}). History only.</div>`;
+    oldH+=`<div class="sec need"><h3>Was still needed</h3>`;
+    oldH+= r.need.length?`<ul>${r.need.map(x=>li("!",x[0],x[1])).join("")}</ul>`:`<div class="none">Nothing outstanding</div>`;
+    if(r.blank&&r.blank.length) oldH+=`<div class="blank">Not ticked, no entry in sheet: ${r.blank.map(esc).join(", ")}</div>`;
+    oldH+=`</div><div class="sec fixd"><h3>Done</h3>`;
+    oldH+= r.fixed.length?`<ul>${r.fixed.map(x=>li("✓",x[0],x[1])).join("")}</ul>`:`<div class="none">No repairs logged yet</div>`;
+    oldH+=`</div>`;
+  } else oldH+=`<div class="none">Not checked on the old checklist</div>`;
+  if(r.notes) oldH+=`<div class="sec"><h3>Old notes</h3><div class="notes">${esc(r.notes)}</div></div>`;
+  if(cat){ const c=cs(r,cat.k), CN=cnames(cat);
+    const extra=isPm(cat)?(c[3]?`<br><small>Checked ${fmtD(c[3])}</small>`:"")
+      :(c[2]?`<br><small>${c[2]} past ${esc(cat.label)} issue${c[2]>1?"s":""} in log · last ${fmtD(c[3])}</small>`:"");
+    h=h.replace(`<div class="meta">`,`<div class="cst${c[0]==="u"?" hatch":""}" style="${CSW[c[0]]||""}"><b>${esc(cat.label)}: ${CN[c[0]]||CNAME[c[0]]}</b>${c[1]?" — "+esc(c[1]):""}${extra}</div><div class="meta">`); }
+  if(r.pm){
+    const p=r.pm, lab={o:"Needs work",c:"Passed",u:"Not checked"}[p.s]||"Not checked";
+    let body="";
+    if(p.s==="u"&&!(p.npass||p.nfail)) body=`<div class="none">Not inspected on Vince's PM checklist yet.</div>`;
+    else{
+      if(p.date) body+=`<div class="notes">Checked ${fmtD(p.date)}</div>`;
+      body+= (p.fails&&p.fails.length)?`<ul>${p.fails.map(x=>li("!",(x.length>2?x[1]:x[0]),(x.length>2?x[2]:x[1])||"")).join("")}</ul>`:`<div class="none">All checks passed</div>`;
+      if(p.notes) body+=`<div class="notes">${esc(p.notes)}</div>`;
+    }
+    h+=`<div class="sec"><h3>PM checklist · ${esc(NNAME[ns])}</h3>${body}</div>`;
+  } else h+=`<div class="sec"><h3>PM checklist</h3><div class="none">Not inspected on Vince's PM checklist yet.</div></div>`;
+  h+=`<details class="oldck"><summary>Old checklist (Sept–Oct) · history only</summary>${oldH}</details>`;
+  h+=`<button class="rpt" id="rpt" type="button">🛠 Report issue for this room</button>`;
+  h+=HPBAR;
+  h+=histHtml(r);
+  $("sc").innerHTML=h; $("xc").onclick=closeRoom;
+  $("rpt").onclick=()=>{closeRoom(); openIssue(r.n);};
+  $("hppdf").onclick=()=>historyPdf(roomHistoryRep(r),"pdf");
+  $("hpprt").onclick=()=>historyPdf(roomHistoryRep(r),"print");
+  const sa=$("sall"); if(sa) sa.onclick=()=>{const u=$("hlist"); const on=u.classList.toggle("all"); sa.textContent=on?sa.dataset.on:sa.dataset.off;};
+  $("ov").classList.add("show"); $("sheet").classList.add("show"); $("sheet").setAttribute("aria-hidden","false"); $("sheet").scrollTop=0;
+  document.body.style.paddingBottom=$("sheet").offsetHeight+"px";
+  if(g) setTimeout(()=>{const rb=g.getBoundingClientRect(), sh=$("sheet").getBoundingClientRect();
+    const box=$("mapbox"), bb=box.getBoundingClientRect();
+    if(rb.right>bb.right||rb.left<bb.left) box.scrollLeft+= (rb.left+rb.width/2)-(bb.left+bb.width/2);
+    const top=window.innerHeight-sh.height; if(rb.bottom>top-8) window.scrollBy({top:rb.bottom-top+16,behavior:"smooth"});},240);
+  return true;
+}
+function closeRoom(){ $("ov").classList.remove("show"); $("sheet").classList.remove("show"); $("sheet").setAttribute("aria-hidden","true");
+  document.body.style.paddingBottom=""; selected=null; selArea=null; document.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel")); }
+$("ov").onclick=closeRoom;
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeRoom();});
+$("map").addEventListener("click",e=>{const a=e.target.closest&&e.target.closest(".ca"); if(a){openArea(a.dataset.ca);return;}
+  const g=e.target.closest&&e.target.closest(".room"); if(g) openRoom(+g.dataset.room);});
+// ---- common areas ----
+function floorsTxt(a){const fs=[...new Set(a.tiles.map(t=>t[0]))]; return fs.length?"Floor"+(fs.length>1?"s ":" ")+fs.join(", "):"Not drawn on the map";}
+function openArea(k){
+  const a=AREAS[k]; if(!a) return false;
+  if(a.tiles.length && !a.tiles.some(t=>t[0]===floor)) setFloor(a.tiles[0][0]);
+  selected=null; selArea=k; document.querySelectorAll(".sel").forEach(x=>x.classList.remove("sel"));
+  document.querySelectorAll('.ca[data-ca="'+k+'"]').forEach(x=>x.classList.add("sel"));
+  const hs=a.hist, op=hs.filter(x=>x[5]);
+  let h=`<div class="sh-head"><div><h2>${esc(a.label)}</h2><span class="tc">Common area · ${esc(floorsTxt(a))}</span></div><button class="x" id="xc" aria-label="Close">×</button></div>`;
+  h+=`<div class="meta"><span class="badge" style="background:${op.length?"#F8696B":"#92D050"}">${op.length?op.length+" open in log":"Nothing open"}</span><span class="cnt">${hs.length} logged</span></div>`;
+  h+=`<div class="sec need"><h3>Still open</h3>`+(op.length?`<ul>${op.map(x=>li("!",fmtD(x[0])+(x[4]?" · "+x[4]:""),x[2])).join("")}</ul>`:`<div class="none">Nothing open in the maintenance log ✓</div>`)+`</div>`;
+  h+=`<button class="rpt" id="rpt" type="button">🛠 Report issue for a common area</button>`;
+  h+=HPBAR;
+  h+=`<div class="sec"><h3>Past issues <span class="hcount">· ${hs.length} in maintenance log</span></h3>`;
+  h+=`<ul class="hist" id="hlist">`+hs.map((x,i)=>`<li class="${i>=HSHOW?"more":""}"><div class="hd"><b>${fmtD(x[0])}</b><span class="cat">${esc(x[1])}</span>${x[5]?'<span class="opn">OPEN</span>':""}</div>${x[4]?`<div class="loc">${esc(x[4])}</div>`:""}<div class="tx">${esc(x[2])}</div></li>`).join("")+`</ul>`;
+  if(hs.length>HSHOW) h+=`<button class="showall" id="sall" data-on="Show fewer" data-off="Show all ${hs.length} past issues">Show all ${hs.length} past issues</button>`;
+  h+=`</div>`;
+  $("sc").innerHTML=h; $("xc").onclick=closeRoom;
+  $("rpt").onclick=()=>{closeRoom(); openIssue(MI.other);};
+  $("hppdf").onclick=()=>historyPdf(areaHistoryRep(a),"pdf");
+  $("hpprt").onclick=()=>historyPdf(areaHistoryRep(a),"print");
+  const sa=$("sall"); if(sa) sa.onclick=()=>{const u=$("hlist"); const on=u.classList.toggle("all"); sa.textContent=on?sa.dataset.on:sa.dataset.off;};
+  $("ov").classList.add("show"); $("sheet").classList.add("show"); $("sheet").setAttribute("aria-hidden","false"); $("sheet").scrollTop=0;
+  document.body.style.paddingBottom=$("sheet").offsetHeight+"px";
+  return true;
+}
+(function(){
+  const ks=Object.keys(AREAS); const c=$("calist"); if(!ks.length) return;
+  const tot=ks.reduce((n,k)=>n+AREAS[k].hist.length,0), op=ks.reduce((n,k)=>n+AREAS[k].open,0);
+  let h=`<h2>Common areas (${ks.length})</h2><div class="sub">${tot} maintenance-log entries${op?` · <b style="color:#8a1c14">${op} still open</b>`:""} · tap for past issues</div>`;
+  h+=ks.map(k=>{const a=AREAS[k], s=aState(a), last=a.hist.slice().sort((x,y)=>(y[0]||"").localeCompare(x[0]||""))[0];
+    return `<button class="row" type="button" data-ca="${esc(k)}"><span class="sw" style="background:${s==="o"?"#FAD2CF;border-color:#c62828":"#FFE7B0;border-color:#a67700"}"></span><span class="rn">${esc(a.label)}<small>${esc(floorsTxt(a))}${last?" · last "+fmtD(last[0]):""}</small></span>${a.open?`<span class="pc o">${a.open} open</span>`:""}<span class="pc">${a.hist.length} logged</span></button>`;}).join("");
+  c.innerHTML=h; c.classList.remove("hide");
+  c.addEventListener("click",e=>{const b=e.target.closest(".row"); if(b) openArea(b.dataset.ca);});
+})();
+// swipe the sheet down to close
+(function(){let y0=null;const s=$("sheet");
+  s.addEventListener("touchstart",e=>{y0=(s.scrollTop<=0)?e.touches[0].clientY:null;},{passive:true});
+  s.addEventListener("touchend",e=>{if(y0!==null&&e.changedTouches[0].clientY-y0>70)closeRoom();y0=null;},{passive:true});})();
+
+// ---- maintenance issue form -> mailto ----
+const MI=DATA.mi;
+(function(){
+  const rs=Object.keys(rooms).map(Number).sort((a,b)=>a-b);
+  $("miroom").innerHTML=`<option value="">Choose a room…</option>`+
+    rs.map(n=>`<option value="${n}">${n}${rooms[n].type?" · "+esc(rooms[n].type):""}</option>`).join("")+
+    `<option value="${esc(MI.other)}">${esc(MI.other)}</option>`;
+  $("micat").innerHTML=`<option value="">Choose a category…</option>`+MI.cats.map(c=>`<option>${esc(c)}</option>`).join("");
+})();
+function isoLocal(d){const p=n=>String(n).padStart(2,"0"), o=-d.getTimezoneOffset(), a=Math.abs(o);
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"T"+p(d.getHours())+":"+p(d.getMinutes())+":"+p(d.getSeconds())+
+    (o>=0?"+":"-")+p(Math.floor(a/60))+":"+p(a%60);}
+// RFC 6068 mailto: spaces -> %20 (never "+"), line breaks -> %0D%0A
+function enc(s){return encodeURIComponent(s).replace(/[!'()*]/g,c=>"%"+c.charCodeAt(0).toString(16).toUpperCase());}
+function mailtoFor(f){
+  const subject=`[${MI.tag||"Maintenance"}] Room ${f.room} | ${f.cat} | ${f.urg}`;
+  const body=[`Room: ${f.room}`,`Category: ${f.cat}`,`Urgency: ${f.urg}`,`Description: ${f.desc}`,`Reported: ${f.when}`].join("\r\n")+"\r\n";
+  return {subject,body,url:`mailto:${MI.to.join("@")}?subject=${enc(subject)}&body=${enc(body)}`};
+}
+window.qiMailto=mailtoFor;
+function openIssue(n){
+  $("mierr").style.display="none"; $("miok").style.display="none";
+  ["miroom","micat","midesc"].forEach(i=>$(i).classList.remove("bad"));
+  if(n!==undefined&&n!==null) $("miroom").value=String(n);
+  $("miov").classList.add("show"); $("mi").classList.add("show"); $("mi").setAttribute("aria-hidden","false"); $("mi").scrollTop=0;
+}
+function closeIssue(){$("miov").classList.remove("show"); $("mi").classList.remove("show"); $("mi").setAttribute("aria-hidden","true");}
+window.openIssue=openIssue;
+$("miopen").onclick=()=>openIssue(); $("mix").onclick=closeIssue; $("miov").onclick=closeIssue;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeIssue();closeReport();}});
+$("miform").addEventListener("submit",e=>{
+  e.preventDefault();
+  const f={room:$("miroom").value, cat:$("micat").value,
+           desc:$("midesc").value.trim().replace(/\s*[\r\n]+\s*/g,"; ").replace(/[ \t]+/g," "),
+           urg:(document.querySelector('input[name="miurg"]:checked')||{}).value||"Normal", when:isoLocal(new Date())};
+  const miss=[]; [["miroom","room",f.room],["micat","category",f.cat],["midesc","description",f.desc]].forEach(([id,l,v])=>{
+    $(id).classList.toggle("bad",!v); if(!v) miss.push(l);});
+  if(miss.length){$("mierr").textContent="Please add the "+miss.join(", ")+"."; $("mierr").style.display="block"; $("miok").style.display="none"; return;}
+  $("mierr").style.display="none";
+  const m=mailtoFor(f); $("miform").dataset.lastMailto=m.url;
+  $("miok").innerHTML=`Your email app should open with the report filled in — <b>hit Send</b>. Didn't open? <a href="${esc(m.url)}">Tap here to try again</a>.`;
+  $("miok").style.display="block";
+  window.location.href=m.url;
+});
+
+// ---- category picker / legend / list ----
+function renderCatbar(){
+  const b=$("catbar");
+  b.innerHTML=`<button class="chip${cat?"":" on"}" data-k="" role="tab" aria-selected="${!cat}">Overall</button>`+
+    CATS.map(c=>{const o=ccount(c.k).o; return `<button class="chip${cat&&cat.k===c.k?" on":""}" data-k="${c.k}" role="tab" aria-selected="${!!(cat&&cat.k===c.k)}">${esc(c.label)}${o?`<span class="k">${o}</span>`:""}</button>`;}).join("");
+}
+$("catbar").addEventListener("click",e=>{const t=e.target.closest(".chip"); if(t) setCat(t.dataset.k||null);});
+function renderCat(){
+  $("legO").classList.toggle("hide",!!cat); $("sumO").classList.toggle("hide",!!cat);
+  $("catcard").classList.toggle("hide",!cat); $("clist").classList.toggle("hide",!cat);
+  FLOOR_NUMS.forEach(f=>{const s=$("s"+f); if(!s)return; if(!cat){s.textContent=s.dataset.o;return;}
+    const rs=Object.values(rooms).filter(r=>Math.floor(r.n/100)===f);
+    if(isPm(cat)){
+      const o=rs.filter(r=>cs(r,cat.k)[0]==="o").length, p=rs.filter(r=>cs(r,cat.k)[0]==="c").length, u=rs.filter(r=>cs(r,cat.k)[0]==="u").length;
+      s.textContent=o+" needs work · "+p+" passed"; return;
+    }
+    const o=rs.filter(r=>cs(r,cat.k)[0]==="o").length, p=rs.filter(r=>cs(r,cat.k)[0]==="p").length;
+    s.textContent=o+" open · "+p+" past only";});
+  if(!cat) return;
+  const c=ccount(cat.k), L=esc(cat.label), CN=cnames(cat);
+  if(isPm(cat)){
+    $("csum").innerHTML=`${L}: ${c.o} needs work, ${c.c} passed, ${c.u} not checked<small>Colors show ${L} only · tap a room or a list row for details</small>`;
+    $("cleg").innerHTML=[["o","Needs work"],["c","Passed"],["u","Not checked"]]
+      .map(([k,l])=>`<div><span class="sw${k==="u"?" hatch":""}" style="${CSW[k]}"></span><span><b>${CN[k]}</b> (${c[k]})<br><small style="color:var(--muted)">${esc(clegTxt(cat,k))}</small></span></div>`).join("");
+    const list=Object.values(rooms).filter(r=>cs(r,cat.k)[0]==="o").sort((a,b)=>a.n-b.n);
+    let h=`<h2>${L} — needs work (${list.length})</h2>`;
+    h+= list.length? list.map(r=>{const x=cs(r,cat.k);
+        const note=x[1]?esc(x[1]):`<i>Needs work</i>`;
+        const when=x[3]?` · ${fmtD(x[3])}`:"";
+        return `<button class="row" type="button" data-room="${r.n}"><span class="sw" style="${CSW[x[0]]}"></span><span class="rn">${r.n}<small>${esc(r.type||"")}${when}</small></span><span class="nt">${note}</span></button>`;}).join("")
+      : `<div class="none">No rooms currently need PM work</div>`;
+    h+=`<div class="foot">${c.c} passed and ${c.u} not-checked room${c.u===1?"":"s"} are not listed.</div>`;
+    $("clist").innerHTML=h;
+    return;
+  }
+  $("csum").innerHTML=`${L}: ${c.o} open, ${c.p} past only, ${c.c} clean${c.u?`, ${c.u} not checked`:""}<small>Colors show ${L} only · tap a room or a list row for details</small>`;
+  $("cleg").innerHTML=[["o","Open – not done yet"],["p","Past only – in log before"],["c","Clean – checked, none logged"],["u","Not checked, no history"]]
+    .map(([k,l])=>`<div><span class="sw${k==="u"?" hatch":""}" style="${CSW[k]}"></span><span><b>${CNAME[k]}</b> (${c[k]})<br><small style="color:var(--muted)">${l.split(" – ")[1]||""}</small></span></div>`).join("");
+  const list=Object.values(rooms).filter(r=>{const s=cs(r,cat.k)[0]; return s==="o"||s==="p";})
+    .sort((a,b)=>{const A=cs(a,cat.k),B=cs(b,cat.k); return (A[0]==="o"?0:1)-(B[0]==="o"?0:1)||B[2]-A[2]||a.n-b.n;});
+  let h=`<h2>${L} rooms (${list.length})</h2>`;
+  h+= list.length? list.map(r=>{const x=cs(r,cat.k);
+      let note=x[1]?esc(x[1]):"";
+      if(!note){const last=(r.hist||[]).find(y=>hmatch(y,cat)); note=last?`<i>Last: ${fmtD(last[0])} – </i>${esc(last[2])}`:`<i>No current note</i>`;}
+      return `<button class="row" type="button" data-room="${r.n}"><span class="sw" style="${CSW[x[0]]}"></span><span class="rn">${r.n}<small>${esc(r.type||"")}</small></span><span class="nt">${note}</span><span class="pc${x[2]?"":" z"}">${x[2]} past</span></button>`;}).join("")
+    : `<div class="none">No rooms with open or past ${L} issues</div>`;
+  h+=`<div class="foot">${c.c} clean and ${c.u} not-checked room${c.u===1?"":"s"} are not listed. Past = ${L} issues in the maintenance log.</div>`;
+  $("clist").innerHTML=h;
+}
+$("clist").addEventListener("click",e=>{const b=e.target.closest(".row"); if(b) openRoom(+b.dataset.room);});
+$("golist").addEventListener("click",e=>{e.preventDefault(); $("clist").scrollIntoView({behavior:"smooth",block:"start"});});
+const norm=v=>String(v||"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function findCat(v){const n=norm(v); if(!n||n==="overall") return null;
+  return CATS.find(c=>c.k===n||norm(c.label)===n||norm(c.h)===n)||CATS.find(c=>norm(c.label).startsWith(n)||norm(c.h).startsWith(n))||null;}
+function setCat(k,noHash){
+  cat=k?(CATBY[k]||findCat(k)):null;
+  renderCatbar(); renderCat(); draw();
+  const on=$("catbar").querySelector(".chip.on"); if(on&&on.scrollIntoView&&!noHash) on.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+  if(!noHash){ const p=new URLSearchParams(location.hash.replace(/^#/,"")); if(cat) p.set("cat",cat.k); else p.delete("cat");
+    const hs=p.toString().replace(/%2F/gi,"/"); history.replaceState(null,"",location.pathname+location.search+(hs?"#"+hs:"")); }
+  if(selected&&$("sheet").classList.contains("show")) openRoom(selected);
+}
+window.addEventListener("hashchange",()=>{const c=findCat(new URLSearchParams(location.hash.replace(/^#/,"")).get("cat")); if((c&&c.k)!==(cat&&cat.k)) setCat(c?c.k:null,true);});
+
+
+// ---- reports (official PDF / print / email) ----
+const RP=DATA.report||{name:"Hotel",tag:"Report",company:"Lodging LLC",company_loc:"Sandusky, Ohio",address:"",legal:"Hotel",file_prefix:"Report"};
+(function(){
+  $("rpcats").innerHTML=CATS.map(c=>{
+    const o=ccount(c.k).o;
+    return `<label class="rp-row"><input type="checkbox" data-k="${c.k}"><span><b>${esc(c.label)}</b><small>${o?o+" open":"No open needs"}</small></span></label>`;
+  }).join("");
+})();
+function openReport(){
+  $("rperr").style.display="none"; $("rpok").style.display="none";
+  $("rpov").classList.add("show"); $("rp").classList.add("show"); $("rp").setAttribute("aria-hidden","false"); $("rp").scrollTop=0;
+}
+function closeReport(){$("rpov").classList.remove("show"); $("rp").classList.remove("show"); $("rp").setAttribute("aria-hidden","true");}
+$("rptopen").onclick=openReport; $("rpx").onclick=closeReport; $("rpov").onclick=closeReport;
+$("rpselall").onclick=()=>{$("rpcats").querySelectorAll("input").forEach(i=>i.checked=true);};
+$("rpclear").onclick=()=>{$("rpcats").querySelectorAll("input").forEach(i=>i.checked=false);};
+function rptWhen(){
+  try{
+    return new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(new Date());
+  }catch(e){return isoLocal(new Date());}
+}
+function rptStampFile(){
+  try{
+    const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    return p; // YYYY-MM-DD
+  }catch(e){const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+}
+function rptSelection(){
+  const full=$("rpfull").checked;
+  const cats=CATS.filter(c=>{const i=$("rpcats").querySelector(`input[data-k="${c.k}"]`); return i&&i.checked;});
+  return {full,cats};
+}
+function needLine(r){return (r.need||[]).map(x=>x[0]+(x[1]?": "+x[1]:"")).join("; ")||"";}
+function rptOfficialCss(){
+  return [
+    "@page{size:letter;margin:0.6in 0.65in 0.7in}",
+    "*{box-sizing:border-box}",
+    "body{margin:0;padding:0;color:#1a2332;font-family:Georgia,\"Times New Roman\",Times,serif;font-size:11pt;line-height:1.45;background:#fff}",
+    ".doc{max-width:7.5in;margin:0 auto;padding:0}",
+    ".letterhead{border-bottom:3px solid #1d3557;padding:0 0 12px;margin:0 0 18px}",
+    ".lh-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}",
+    ".co{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif}",
+    ".co .org{font-size:11pt;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#1d3557;margin:0}",
+    ".co .loc{font-size:9pt;color:#5a6573;margin:2px 0 0}",
+    ".badge{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:8pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#1d3557;border:1px solid #1d3557;border-radius:3px;padding:4px 8px;white-space:nowrap}",
+    ".prop{margin-top:14px}",
+    ".prop h1{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:16pt;font-weight:700;color:#1d3557;margin:0 0 2px;letter-spacing:-.01em}",
+    ".prop .addr{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:9.5pt;color:#4b5560;margin:0}",
+    ".rtitle{margin:16px 0 6px;padding:10px 12px;background:#1d3557;color:#fff;border-radius:2px}",
+    ".rtitle h2{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:13pt;font-weight:700;margin:0;letter-spacing:.04em;text-transform:uppercase}",
+    ".rtitle .meta{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:9pt;opacity:.9;margin:4px 0 0}",
+    "section{margin:0 0 18px;page-break-inside:avoid}",
+    "section>h3{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:11.5pt;font-weight:700;color:#1d3557;margin:0 0 8px;padding:0 0 5px;border-bottom:1.5px solid #c5ccd6;text-transform:uppercase;letter-spacing:.04em}",
+    ".stats{display:flex;gap:8px;margin:0 0 12px;flex-wrap:wrap}",
+    ".stat{flex:1;min-width:70px;text-align:center;border:1px solid #d0d5dd;border-radius:4px;padding:8px 4px;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif}",
+    ".stat .n{font-size:16pt;font-weight:800;line-height:1;color:#1d3557}",
+    ".stat .l{font-size:8pt;font-weight:600;color:#5a6573;margin-top:3px;text-transform:uppercase;letter-spacing:.03em}",
+    ".stat.bad{background:#fdeceb;border-color:#f3a19b}.stat.bad .n{color:#8a1c14}",
+    ".stat.good{background:#fff8e1;border-color:#f0d58a}",
+    ".stat.perfect{background:#eef8e4;border-color:#b9dca0}",
+    ".note{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:9pt;color:#5a6573;margin:0 0 10px}",
+    "table{width:100%;border-collapse:collapse;font-size:9.5pt;margin:0 0 10px}",
+    "th,td{border:1px solid #d0d5dd;padding:5px 7px;text-align:left;vertical-align:top}",
+    "th{background:#eef1f5;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:8.5pt;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:#3a4450}",
+    "td.rn{width:64px;font-weight:700;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif}",
+    "td.tp{width:110px;color:#4b5560;font-size:9pt}",
+    ".subh{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:10pt;font-weight:700;color:#1f2933;margin:12px 0 5px}",
+    ".none{font-style:italic;color:#6b7580;font-size:9.5pt}",
+    ".nums{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:9.5pt;line-height:1.5}",
+    ".foot{margin-top:22px;padding-top:8px;border-top:1px solid #c5ccd6;font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;font-size:8pt;color:#6b7580;display:flex;justify-content:space-between;gap:10px}",
+    "@media print{",
+    "  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}",
+    "  .noprint{display:none!important}",
+    "  .rtitle{background:#1d3557!important;color:#fff!important}",
+    "  th{background:#eef1f5!important}",
+    "  .stat.bad{background:#fdeceb!important}.stat.good{background:#fff8e1!important}.stat.perfect{background:#eef8e4!important}",
+    "  section{page-break-inside:avoid}",
+    "}",
+    "@media screen{body{background:#e8ebf0;padding:18px 12px}.doc{background:#fff;padding:28px 32px;box-shadow:0 2px 12px rgba(0,0,0,.12);border-radius:2px}",
+    ".noprint{font-family:-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,Helvetica,Arial,sans-serif;text-align:center;margin:0 0 14px}",
+    ".noprint button{border:0;background:#1d3557;color:#fff;border-radius:8px;padding:10px 18px;font-size:14px;font-weight:700;margin:0 4px;cursor:pointer}",
+    ".noprint .hint{display:block;margin-top:8px;font-size:12px;color:#5a6573}}"
+  ].join("");
+}
+function roomTable(rows, withNeeds){
+  if(!rows.length) return `<p class="none">None</p>`;
+  let h=`<table><thead><tr><th>Room</th><th>Type</th>${withNeeds?"<th>Open needs</th>":""}</tr></thead><tbody>`;
+  rows.forEach(r=>{
+    h+=`<tr><td class="rn">${r.n}</td><td class="tp">${esc(r.type||"—")}</td>`;
+    if(withNeeds) h+=`<td>${esc(needLine(r)||"—")}</td>`;
+    h+=`</tr>`;
+  });
+  return h+"</tbody></table>";
+}
+function catTable(rows, cat){
+  if(!rows.length) return `<p class="none">No rooms with open ${esc(cat.label)} needs</p>`;
+  let h=`<table><thead><tr><th>Room</th><th>Type</th><th>Open item</th></tr></thead><tbody>`;
+  rows.forEach(r=>{
+    const x=cs(r,cat.k);
+    const note=x[1]||((r.hist||[]).find(y=>hmatch(y,cat))||[])[2]||"Open";
+    h+=`<tr><td class="rn">${r.n}</td><td class="tp">${esc(r.type||"—")}</td><td>${esc(note)}</td></tr>`;
+  });
+  return h+"</tbody></table>";
+}
+function buildReport(sel){
+  const when=rptWhen();
+  const lines=[];
+  const secs=[];
+  lines.push(RP.company+" — "+RP.name);
+  lines.push(RP.address||"");
+  lines.push("Room Condition Report");
+  lines.push("Generated: "+when);
+  lines.push("");
+  if(sel.full){
+    const all=Object.values(rooms).sort((a,b)=>a.n-b.n), by={c:[],o:[],i:[],u:[]};
+    all.forEach(r=>by[nst(r)].push(r));
+    const done=all.filter(pmDone), notDone=all.filter(r=>!pmDone(r));
+    const fl=r=>((r.pm&&r.pm.fails)||[]).map(x=>(x.length>2?x[1]:x[0])+((x.length>2?x[2]:x[1])?": "+(x.length>2?x[2]:x[1]):"")).join("; ");
+    const tbl=rows=>rows.length?`<table><thead><tr><th>Room</th><th>Type</th><th>Failed PM items</th></tr></thead><tbody>${rows.map(r=>`<tr><td class="rn">${r.n}</td><td class="tp">${esc(r.type||"—")}</td><td>${esc(fl(r)||"—")}</td></tr>`).join("")}</tbody></table>`:`<p class="none">None</p>`;
+    lines.push("OVERALL CONDITION (Vince's PM checklist, "+NITEMS+" items)");
+    lines.push(`Passed: ${by.c.length} | Needs work: ${by.o.length} | In progress: ${by.i.length} | Not inspected: ${by.u.length}`);
+    lines.push(`PM period ${PER.start} to ${PER.end}, due ${PER.due}: ${done.length} done, ${notDone.length} not done`);
+    lines.push("");
+    let html=`<div class="stats">
+      <div class="stat perfect"><div class="n">${by.c.length}</div><div class="l">Passed</div></div>
+      <div class="stat bad"><div class="n">${by.o.length}</div><div class="l">Needs work</div></div>
+      <div class="stat good"><div class="n">${by.i.length}</div><div class="l">In progress</div></div>
+      <div class="stat"><div class="n">${by.u.length}</div><div class="l">Not inspected</div></div>
+    </div>
+    <p class="note">Status from Vince's ${NITEMS}-item PM checklist only. PM is due every 6 months for all rooms: current period <b>${fmtD(PER.start)}–${fmtD(PER.end)}</b>, due <b>${fmtD(PER.due)}</b>. <b>${done.length}</b> of ${all.length} rooms done this period.</p>
+    <div class="subh">Needs work (${by.o.length})</div>${tbl(by.o)}
+    <div class="subh">Passed (${by.c.length})</div>${by.c.length?`<p class="nums">${esc(by.c.map(r=>r.n).join(", "))}</p>`:`<p class="none">None</p>`}
+    <div class="subh">In progress (${by.i.length})</div>${by.i.length?`<p class="nums">${esc(by.i.map(r=>r.n).join(", "))}</p>`:`<p class="none">None</p>`}
+    <div class="subh">Not inspected on the new checklist (${by.u.length})</div>${by.u.length?`<p class="nums">${esc(by.u.map(r=>r.n).join(", "))}</p>`:`<p class="none">None</p>`}
+    <div class="subh">PM not done this period (${notDone.length})</div>${notDone.length?`<p class="nums">${esc(notDone.map(r=>r.n).join(", "))}</p>`:`<p class="none">All rooms done</p>`}`;
+    by.o.forEach(r=>lines.push(`  Needs work ${r.n} — ${fl(r)}`));
+    if(by.u.length) lines.push("  Not inspected: "+by.u.map(r=>r.n).join(", "));
+    lines.push("");
+    secs.push({title:"Overall condition", html});
+  }
+  sel.cats.forEach(cat=>{
+    const list=Object.values(rooms).filter(r=>cs(r,cat.k)[0]==="o").sort((a,b)=>a.n-b.n);
+    const cnt=ccount(cat.k);
+    const CN=cnames(cat);
+    if(isPm(cat)){
+      lines.push(`${cat.label.toUpperCase()} — ${list.length} needs work`);
+      lines.push(`  Needs work ${cnt.o} · Passed ${cnt.c} · Not checked ${cnt.u}`);
+    } else {
+      lines.push(`${cat.label.toUpperCase()} — ${list.length} open`);
+      lines.push(`  Open ${cnt.o} · Past only ${cnt.p} · Clean ${cnt.c} · Not checked ${cnt.u}`);
+    }
+    list.forEach(r=>{
+      const x=cs(r,cat.k);
+      const note=x[1]||(isPm(cat)?"Needs work":"Open");
+      lines.push(`  ${r.n} — ${note}`);
+    });
+    lines.push("");
+    const html=isPm(cat)
+      ? `<p class="note">Needs work <b>${cnt.o}</b> · Passed <b>${cnt.c}</b> · Not checked <b>${cnt.u}</b></p>${catTable(list,cat)}`
+      : `<p class="note">Open <b>${cnt.o}</b> · Past only <b>${cnt.p}</b> · Clean <b>${cnt.c}</b> · Not checked <b>${cnt.u}</b></p>${catTable(list,cat)}`;
+    secs.push({title:cat.label+(isPm(cat)?" — needs work":" — open needs"), html});
+  });
+  const subjectParts=[...(sel.full?["Overall"]:[]),...sel.cats.map(c=>c.label)];
+  const fname=`${RP.file_prefix||"Report"}_Room_Condition_${rptStampFile()}.pdf`;
+  return {when, lines, secs, subjectParts, fname};
+}
+// html2pdf renders the doc inside the map page: rename classes that clash with map styles and scope the
+// CSS under .pdfroot, so the map's header/.badge/.meta styles don't leak into the PDF (and vice versa).
+const OD_REN=[["badge","od-badge"],["meta","od-meta"],["none","od-none"],["hint","od-hint"]];
+function odHtml(h){
+  OD_REN.forEach(([a,b])=>{h=h.split(`class="${a}"`).join(`class="${b}"`);});
+  return h.split(`<header class="letterhead">`).join(`<div class="letterhead">`).split(`</header>`).join(`</div>`);
+}
+function odCss(scoped){
+  let c=rptOfficialCss();
+  OD_REN.forEach(([a,b])=>{c=c.replace(new RegExp("\\."+a+"(?![\\w-])","g"),"."+b);});
+  if(!scoped) return c;
+  c=c.replace(/@page\{[^{}]*\}/g,"").replace(/@media[^{]*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g,"");
+  return c.replace(/([^{}]+)\{([^{}]*)\}/g,(m,sel,body)=>sel.split(",").map(x=>{x=x.trim();
+    if(x==="*") return ".pdfroot,.pdfroot *"; if(x==="body") return ".pdfroot"; return ".pdfroot "+x;}).join(",")+"{"+body+"}");
+}
+function officialDocHtml(rep, forPrint){
+  const sections=rep.secs.map(s=>`<section><h3>${esc(s.title)}</h3>${s.html}</section>`).join("");
+  const toolbar=forPrint?`<div class="noprint"><button type="button" onclick="window.print()">Print / Save as PDF</button><span class="hint">On iPhone: Share → Print → pinch preview → Share PDF. On desktop: Print → Save as PDF.</span></div>`:"";
+  return odHtml(`<div class="doc">${toolbar}
+    <header class="letterhead">
+      <div class="lh-top">
+        <div class="co"><p class="org">${esc(RP.company||"Lodging LLC")}</p><p class="loc">${esc(RP.company_loc||"Sandusky, Ohio")}</p></div>
+        <div class="badge">Official report</div>
+      </div>
+      <div class="prop">
+        <h1>${esc(RP.legal||RP.name)}</h1>
+        <p class="addr">${esc(RP.address||"")}</p>
+      </div>
+    </header>
+    <div class="rtitle">
+      <h2>${esc(rep.title||"Room Condition Report")}</h2>
+      <p class="meta">Generated ${esc(rep.when)} · From live room-status map · ${esc(rep.subjectParts.join(" · ")||"Report")}</p>
+    </div>
+    ${sections}
+    <div class="foot"><span>${esc(RP.company||"Lodging LLC")} · ${esc(RP.name)} · Confidential — internal use</span><span>${esc(rep.fname||"")}</span></div>
+  </div>`);
+}
+const RP_UI={ok:"rpok",err:"rperr",btns:["rppdf","rpprint","rpemail"]};
+function uiMsg(ui,kind,html){
+  if(ui.stat){const e=$(ui.stat); if(!e) return; e.className="hpstat"+(kind==="err"?" err":""); e.innerHTML=html; e.style.display=html?"block":"none"; return;}
+  const e=$(kind==="err"?ui.err:ui.ok); if(!e) return; e.innerHTML=html; e.style.display=html?"block":"none";
+}
+function openOfficialWindow(rep, autoPrint, ui){
+  ui=ui||RP_UI;
+  const parts=[
+    "<!doctype html><html><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">",
+    "<title>",esc(RP.name)," — ",esc(rep.title||"Room Condition Report"),"</title>",
+    "<style>",odCss(false),"</style></head><body>",
+    officialDocHtml(rep, true),
+    autoPrint?("<scr"+"ipt>window.onload=function(){setTimeout(function(){window.focus();window.print();},250);}</scr"+"ipt>"):"",
+    "</body></html>"
+  ];
+  const w=window.open("","_blank");
+  if(!w){ uiMsg(ui,"err","Pop-up blocked — allow pop-ups, or use the PDF button."); return null; }
+  w.document.open(); w.document.write(parts.join("")); w.document.close();
+  return w;
+}
+function loadHtml2Pdf(){
+  return new Promise((resolve,reject)=>{
+    if(window.html2pdf) return resolve(window.html2pdf);
+    const s=document.createElement("script");
+    s.src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js";
+    s.onload=()=>window.html2pdf?resolve(window.html2pdf):reject(new Error("html2pdf missing"));
+    s.onerror=()=>reject(new Error("Could not load PDF library (offline?)"));
+    document.head.appendChild(s);
+  });
+}
+function setRpBusy(on, msg, ui){
+  ui=ui||RP_UI;
+  ui.btns.forEach(id=>{const b=$(id); if(b) b.disabled=!!on;});
+  if(on) uiMsg(ui,"ok",esc(msg||"Preparing PDF…"));
+}
+async function downloadPdf(rep, ui){
+  ui=ui||RP_UI;
+  uiMsg(ui,"err","");
+  setRpBusy(true, "Preparing official PDF…", ui);
+  const host=document.createElement("div");
+  host.style.cssText="position:fixed;left:-10000px;top:0;width:7.5in;background:#fff;";
+  const wrap=document.createElement("div");
+  wrap.className="pdfroot"; wrap.style.cssText="width:7.5in;max-width:7.5in;overflow:hidden;background:#fff";
+  wrap.innerHTML=`<style>${odCss(true)}</style>${officialDocHtml(rep,false)}`;
+  host.appendChild(wrap);
+  document.body.appendChild(host);
+  try{
+    const html2pdf=await loadHtml2Pdf();
+    const opt={
+      margin:[0.45,0.5,0.55,0.5],
+      filename:rep.fname,
+      image:{type:"jpeg",quality:0.96},
+      html2canvas:{scale:2,useCORS:true,letterRendering:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0},
+      jsPDF:{unit:"in",format:"letter",orientation:"portrait"},
+      pagebreak:{mode:["avoid-all","css","legacy"]}
+    };
+    await html2pdf().set(opt).from(wrap).save();
+    uiMsg(ui,"ok",`PDF saved as <b>${esc(rep.fname)}</b>. Check your Downloads (or Files app on iPhone).`);
+    return true;
+  }catch(err){
+    uiMsg(ui,"err",esc("PDF download unavailable ("+(err&&err.message?err.message:"error")+"). Opening print view — choose Save as PDF."));
+    openOfficialWindow(rep, true, ui);
+    return false;
+  }finally{
+    host.remove();
+    setRpBusy(false, "", ui);
+  }
+}
+function emailReport(rep){
+  const subj=`[${RP.tag}] ${RP.name} — ${rep.subjectParts.join(", ")||"Report"}`;
+  const summary=[
+    RP.company+" — Room Condition Report",
+    RP.name+(RP.address?" · "+RP.address:""),
+    "Generated: "+rep.when,
+    "Sections: "+(rep.subjectParts.join(", ")||"Report"),
+    "",
+    "Official PDF filename: "+rep.fname,
+    "Please attach the downloaded PDF before sending.",
+    "",
+    "Quick summary:",
+    ...rep.lines.slice(0,40),
+    rep.lines.length>40?"…(see attached PDF for full report)":""
+  ].filter(Boolean).join("\r\n");
+  const head=`mailto:${MI.to.join("@")}?subject=${enc(subj)}&body=`;
+  const maxBody=Math.max(400, 1800-head.length);
+  let body=summary, truncated=false;
+  if(enc(body).length>maxBody){
+    let lo=0, hi=body.length, best="";
+    const note="\r\n\r\n[Summary trimmed — attach the PDF for the full official report.]";
+    while(lo<=hi){
+      const mid=(lo+hi)>>1;
+      const cand=body.slice(0,mid)+note;
+      if(enc(cand).length<=maxBody){ best=cand; lo=mid+1; } else hi=mid-1;
+    }
+    body=best||body.slice(0,200)+note; truncated=true;
+  }
+  const url=head+enc(body);
+  $("rpok").innerHTML=`PDF download started (or use <b>Download PDF</b>). Your email app should open with a short summary — <b>attach ${esc(rep.fname)}</b> before Send.${truncated?" Summary was trimmed.":""} <a href="${esc(url)}">Open email again</a>.`;
+  $("rpok").style.display="block";
+  window.location.href=url;
+}
+async function runReport(kind){
+  const sel=rptSelection();
+  if(!sel.full && !sel.cats.length){
+    $("rperr").textContent="Select overall condition and/or at least one category.";
+    $("rperr").style.display="block"; $("rpok").style.display="none"; return;
+  }
+  $("rperr").style.display="none";
+  const rep=buildReport(sel);
+  if(kind==="pdf"){ await downloadPdf(rep); }
+  else if(kind==="print"){ openOfficialWindow(rep, true); }
+  else if(kind==="email"){
+    // Download PDF first (best-effort), then mailto with attach reminder
+    await downloadPdf(rep);
+    emailReport(rep);
+  }
+}
+$("rppdf").onclick=()=>runReport("pdf");
+$("rpprint").onclick=()=>runReport("print");
+$("rpemail").onclick=()=>runReport("email");
+
+// ---- room / common-area history PDF ----
+const HP_UI={stat:"hpstat",btns:["hppdf","hpprt"]};
+function histStatus(r,x){ // room log has no open flag: say "Open now" only when that category has an open Room Needs item
+  const open=CATS.some(c=>hmatch(x,c)&&cs(r,c.k)[0]==="o"); return open?"Open now":"Logged";}
+function histTable(rows){
+  if(!rows.length) return `<p class="none">No past issues in the maintenance log</p>`;
+  return `<table><thead><tr><th style="width:70px">Date</th><th style="width:120px">Category</th><th>Description</th><th style="width:72px">Status</th></tr></thead><tbody>`+
+    rows.map(x=>`<tr><td>${esc(x.d)}</td><td>${esc(x.c)}</td><td>${x.loc?`<i>${esc(x.loc)}</i> — `:""}${esc(x.t)}</td><td>${x.open?`<b style="color:#8a1c14">${esc(x.s)}</b>`:esc(x.s)}</td></tr>`).join("")+`</tbody></table>`;
+}
+function hpFile(tag){return `${RP.file_prefix||"Report"}_${tag}_History_${rptStampFile()}.pdf`;}
+function roomHistoryRep(r){
+  const secs=[], hs=r.hist||[];
+  let c=`<div class="stats">
+    <div class="stat ${{o:"bad",i:"good",c:"perfect",u:""}[nst(r)]}"><div class="n" style="font-size:13pt">${esc(NNAME[nst(r)])}</div><div class="l">PM checklist</div></div>
+    <div class="stat"><div class="n">${pmc(r).np+pmc(r).nf}/${NITEMS}</div><div class="l">PM items checked</div></div>
+    <div class="stat${(r.need||[]).length?" bad":""}"><div class="n">${(r.need||[]).length}</div><div class="l">Open items</div></div>
+    <div class="stat"><div class="n">${hs.length}</div><div class="l">Logged issues</div></div></div>`;
+  if(r.rep) c+=`<p class="note"><b style="color:#8a1c14">Repeat problem:</b> ${esc(r.rep)}</p>`;
+  c+=`<p class="note">${esc(pmLine(r).t)}</p>`;
+  if(r.pm&&r.pm.fails&&r.pm.fails.length) c+=`<div class="subh">Failed PM items</div><table><thead><tr><th style="width:170px">Item</th><th>Note</th></tr></thead><tbody>${r.pm.fails.map(x=>`<tr><td><b>${esc(x.length>2?x[1]:x[0])}</b></td><td>${esc((x.length>2?x[2]:x[1])||"—")}</td></tr>`).join("")}</tbody></table>`;
+  if(!r.status) c+=`<p class="none">Not checked on the old Sept–Oct checklist.</p>`;
+  else {
+    c+=`<div class="subh">Old checklist open items (Sept–Oct, history only)</div>`;
+    c+=(r.need||[]).length?`<table><thead><tr><th style="width:170px">Item</th><th>Detail</th></tr></thead><tbody>${r.need.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1]||"—")}</td></tr>`).join("")}</tbody></table>`:`<p class="none">Nothing outstanding</p>`;
+    if((r.fixed||[]).length) c+=`<div class="subh">Done</div><p class="nums">${esc(r.fixed.map(x=>x[0]+(x[1]?" ("+x[1]+")":"")).join("; "))}</p>`;
+    if((r.blank||[]).length) c+=`<p class="note">Not ticked, no entry in sheet: ${esc(r.blank.join(", "))}</p>`;
+  }
+  if(r.notes) c+=`<div class="subh">Notes</div><p class="nums">${esc(r.notes)}</p>`;
+  secs.push({title:`Room ${r.n}${r.type?" · "+r.type:""} — current condition`, html:c});
+  const rows=hs.map(x=>{const st=histStatus(r,x); return {d:fmtD(x[0]),c:x[1]+(x[3]?" + "+x[3]:""),t:x[2],s:st,open:st==="Open now"};});
+  secs.push({title:`Maintenance history (${hs.length} ${hs.length===1?"entry":"entries"}, newest first)`,
+    html:`<p class="note">From the maintenance log (names removed). Status "Open now" = that category still has an open item on the Room Needs sheet.</p>`+histTable(rows)});
+  return {title:"Room History Report", when:rptWhen(), secs, subjectParts:[`Room ${r.n}`], fname:hpFile(`Room_${r.n}`)};
+}
+function areaHistoryRep(a){
+  const hs=(a.hist||[]).slice().sort((x,y)=>(y[0]||"").localeCompare(x[0]||"")), op=hs.filter(x=>x[5]);
+  let c=`<div class="stats"><div class="stat${op.length?" bad":" perfect"}"><div class="n">${op.length}</div><div class="l">Open in log</div></div>
+    <div class="stat"><div class="n">${hs.length}</div><div class="l">Logged issues</div></div></div>
+    <p class="note">${esc(floorsTxt(a))}</p>`;
+  const secs=[{title:`${a.label} — common area`, html:c},
+        {title:`Maintenance history (${hs.length} ${hs.length===1?"entry":"entries"}, newest first)`,
+         html:`<p class="note">From the maintenance log (names removed).</p>`+histTable(hs.map(x=>({d:fmtD(x[0]),c:x[1],t:x[2],loc:x[4],s:x[5]?"Open":"Closed",open:!!x[5]})))}];
+  return {title:"Common Area History Report", when:rptWhen(), secs, subjectParts:[a.label], fname:hpFile(a.label.replace(/[^A-Za-z0-9]+/g,"_").replace(/^_|_$/g,""))};
+}
+function historyPdf(rep, kind){
+  if(kind==="print"){ uiMsg(HP_UI,"err",""); openOfficialWindow(rep, true, HP_UI); }
+  else downloadPdf(rep, HP_UI);
+}
+
+// ---- find room ----
+function find(){const v=parseInt($("q").value,10); $("q").value=""; if(!openRoom(v)){ $("q").placeholder=isNaN(v)?"Room #":"No room "+v; } else { $("q").placeholder="Room #"; $("q").blur(); } }
+$("go").onclick=find; $("q").addEventListener("keydown",e=>{if(e.key==="Enter")find();});
+
+// PM inspect mode + live API + report (Quality Inn, SpringHill and Comfort Inn; hotel picked by DATA.pm.hotel).
+(function pmInspectInit(){
+  const PM = DATA.pm;
+  if(!PM || !PM.api || !PM.items || !PM.items.length) return;
+  const API = String(PM.api).replace(/\/$/,"");
+  const ITEMS = PM.items;
+  const LS_PIN = "qi-pm-pin";
+  const LS_BY = "qi-pm-inspector";
+  const HOTEL_CODE = PM.hotel || "qi";
+  const HQ = "?hotel=" + encodeURIComponent(HOTEL_CODE);
+  const LS_Q = HOTEL_CODE === "qi" ? "qi-pm-queue" : HOTEL_CODE + "-pm-queue";  // QI keeps its old key so queued saves still flush
+  let live = {rev:0, rooms:{}};
+  // keep the build-time PM data separate: rooms[n].pm gets overwritten with the merged live view
+  Object.keys(rooms).forEach(k=>{ if(rooms[k] && rooms[k].pmBuilt===undefined) rooms[k].pmBuilt = rooms[k].pm || null; });
+  let dirty = {};       // room -> {items:{key:{v,note}}, notes?, date?}
+  let inspectN = null;
+  let saveTimer = null;
+  let pollTimer = null;
+  let stateLoaded = false;
+  let checking = false;
+  const POLL_MS = 60000;   // cheap /version check; the full room list is only re-downloaded when it changes
+  let saveMsg = "";
+
+  function todayISO(){
+    const t=new Date();
+    const p=new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(t);
+    return p; // en-CA is YYYY-MM-DD
+  }
+  function byName(){ return (localStorage.getItem(LS_BY)||"").trim(); }
+  function setByName(v){ localStorage.setItem(LS_BY, String(v||"").trim()); }
+  function getPin(){ return (localStorage.getItem(LS_PIN)||"").trim(); }
+  function setPin(v){ if(v) localStorage.setItem(LS_PIN, v); else localStorage.removeItem(LS_PIN); }
+
+  function loadQueue(){ try{ return JSON.parse(localStorage.getItem(LS_Q)||"[]"); }catch(e){ return []; } }
+  function saveQueue(q){ localStorage.setItem(LS_Q, JSON.stringify(q)); }
+
+  function emptyItems(){
+    const o={};
+    ITEMS.forEach(it=>{ o[it.key]={v:"", note:""}; });
+    return o;
+  }
+  function roomView(n){
+    // merge: empty < build-time < live < dirty
+    const base = emptyItems();
+    const built = (rooms[n] && rooms[n].pmBuilt) || {};
+    if(built.items){
+      Object.keys(built.items).forEach(k=>{
+        const it=built.items[k];
+        base[k]={v:it.v||it.value||"", note:it.note||""};
+      });
+    } else if(built.fails && built.fails.length){
+      built.fails.forEach(f=>{
+        const key=f[0]; const note=(f.length>2?f[2]:f[1])||"";
+        if(base[key]) base[key]={v:"Needs work", note};
+      });
+      if(built.nblank===0){
+        ITEMS.forEach(it=>{ if(base[it.key].v!=="Needs work") base[it.key].v="Pass"; });
+      }
+    }
+    const api = live.rooms[n] || live.rooms[String(n)];
+    if(api && api.items){
+      Object.keys(api.items).forEach(k=>{
+        const it=api.items[k];
+        base[k]={v:it.v||it.value||"", note:it.note||""};
+      });
+      // items missing in api stay as built unless api is the source of truth for this room
+      // If API has the room, blanks in API should show as blank (already in base from empty, but we may have filled from built first).
+      // Re-seed from API only: start over from API if present.
+    }
+    let notes = (api && api.notes!=null) ? api.notes : (built.notes||"");
+    let date = (api && api.date) ? api.date : (built.date||"");
+    let inspector = (api && api.inspector) || "";
+    if(api && api.items){
+      ITEMS.forEach(it=>{
+        const itx=api.items[it.key];
+        base[it.key]= itx ? {v:itx.v||itx.value||"", note:itx.note||""} : {v:"", note:""};
+      });
+    }
+    const d = dirty[n];
+    if(d){
+      if(d.items) Object.keys(d.items).forEach(k=>{ base[k]=Object.assign({}, base[k], d.items[k]); });
+      if(d.notes!=null) notes=d.notes;
+      if(d.date) date=d.date;
+    }
+    return {items:base, notes, date, inspector, status: statusOf(base)};
+  }
+  function statusOf(items){
+    const vals=ITEMS.map(it=>(items[it.key]&&items[it.key].v)||"");
+    if(vals.some(v=>v==="Needs work")) return "Needs work";
+    if(vals.every(v=>v==="Pass")) return "Passed";
+    return "Not checked";
+  }
+  function countsOf(items){
+    let npass=0,nfail=0,nblank=0;
+    ITEMS.forEach(it=>{
+      const v=(items[it.key]&&items[it.key].v)||"";
+      if(v==="Needs work") nfail++; else if(v==="Pass") npass++; else nblank++;
+    });
+    return {npass,nfail,nblank};
+  }
+  function applyLiveToMap(){
+    Object.keys(rooms).forEach(k=>{
+      const n=+k;
+      const v=roomView(n);
+      const c=countsOf(v.items);
+      const fails=ITEMS.filter(it=>v.items[it.key].v==="Needs work").map(it=>[it.key,it.short,v.items[it.key].note||""]);
+      const s=v.status==="Needs work"?"o":(v.status==="Passed"?"c":"u");
+      const note=fails.map(f=>f[1]+(f[2]?": "+f[2]:"")).join("; ");
+      rooms[n].pm={s, date:v.date||"", notes:v.notes||"", fails, items:v.items, npass:c.npass, nfail:c.nfail, nblank:c.nblank};
+      rooms[n].cs=rooms[n].cs||{};
+      rooms[n].cs.pm=[s, note, c.nfail, v.date||""];
+    });
+    try{ renderCat(); draw(); }catch(e){}
+    try{ if(typeof renderOverall==="function") renderOverall(); }catch(e){}
+    if(inspectN) refreshInspectCounts();
+  }
+
+  async function fetchState(){
+    const r=await fetch(API+"/state"+HQ, {cache:"no-store"});
+    if(!r.ok) throw new Error("status "+r.status);
+    const d=await r.json();
+    if(!d || !d.ok) throw new Error(d&&d.error||"bad state");
+    live={rev:d.rev||0, rooms:d.rooms||{}};
+    stateLoaded=true;
+    applyLiveToMap();
+    return d;
+  }
+
+  function enqueue(n, patch){
+    dirty[n]=dirty[n]||{items:{}};
+    if(patch.items){
+      dirty[n].items=dirty[n].items||{};
+      Object.keys(patch.items).forEach(k=>{ dirty[n].items[k]=Object.assign({}, dirty[n].items[k], patch.items[k]); });
+    }
+    if(patch.notes!=null) dirty[n].notes=patch.notes;
+    if(patch.date) dirty[n].date=patch.date;
+    if(patch.markRestPassed) dirty[n].markRestPassed=true;
+    const q=loadQueue().filter(x=>x.n!==n);
+    q.push({n, body:dirty[n], at:Date.now()});
+    saveQueue(q);
+    setSave("Saving…","");
+    scheduleFlush();
+  }
+  function scheduleFlush(){
+    clearTimeout(saveTimer);
+    saveTimer=setTimeout(flushQueue, 1500);   // batch quick taps into one save (fewer KV writes)
+  }
+  async function ensurePin(){
+    let pin=getPin();
+    if(pin) return pin;
+    pin=await promptPin();
+    return pin;
+  }
+  function promptPin(){
+    return new Promise((resolve,reject)=>{
+      if($("pmpinov")) $("pmpinov").remove();
+      if($("pmpin")) $("pmpin").remove();
+      const ov=document.createElement("div"); ov.id="pmpinov";
+      const box=document.createElement("div"); box.id="pmpin"; box.className="pm-pin";
+      box.innerHTML=`<h2>Crew PIN</h2><p>Enter the shared maintenance PIN to save checks. It’s stored only on this phone.</p>
+        <div class="err" id="pmpinerr"></div>
+        <input id="pmpinin" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="PIN">
+        <button type="button" class="go" id="pmpingo">Unlock</button>`;
+      document.body.appendChild(ov); document.body.appendChild(box);
+      const input=$("pmpinin"); const err=$("pmpinerr");
+      const finish=async()=>{
+        const v=input.value.trim();
+        if(!v){ err.textContent="Enter the PIN."; return; }
+        try{
+          const r=await fetch(API+"/unlock",{method:"POST",headers:{"Content-Type":"application/json","X-PM-Pin":v},body:"{}"});
+          if(r.status===401){ err.textContent="That PIN didn’t work."; return; }
+          if(!r.ok){ err.textContent="Couldn’t reach the server ("+r.status+")."; return; }
+          setPin(v);
+          ov.remove(); box.remove();
+          resolve(v);
+        }catch(e){ err.textContent="No connection — try again when you have signal."; }
+      };
+      $("pmpingo").onclick=finish;
+      input.addEventListener("keydown",e=>{ if(e.key==="Enter") finish(); });
+      setTimeout(()=>input.focus(), 200);
+    });
+  }
+  async function flushQueue(){
+    const q=loadQueue();
+    if(!q.length){
+      if(saveMsg==="Saving…") setSave("Saved just now","");
+      return;
+    }
+    if(typeof navigator!=="undefined" && navigator.onLine===false){
+      setSave("Offline — will retry when you’re back online","queued");
+      return;
+    }
+    let pin;
+    try{ pin=await ensurePin(); }catch(e){ setSave("PIN needed to save","err"); return; }
+    if(!pin){ setSave("PIN needed to save","err"); return; }
+    const remain=[];
+    for(const job of q){
+      const body=Object.assign({inspector:byName()||"Phone", date: job.body.date||todayISO()}, job.body);
+      try{
+        const r=await fetch(API+"/room/"+job.n+HQ,{
+          method:"POST",
+          headers:{"Content-Type":"application/json","X-PM-Pin":pin},
+          body:JSON.stringify(body)
+        });
+        if(r.status===401){
+          setPin("");
+          remain.push(job);
+          setSave("PIN rejected — enter it again","err");
+          await promptPin();
+          remain.push(...q.slice(q.indexOf(job)+1));
+          saveQueue(remain);
+          scheduleFlush();
+          return;
+        }
+        if(!r.ok){
+          remain.push(job);
+          setSave("Save failed ("+r.status+") — retrying","err");
+          continue;
+        }
+        const d=await r.json();
+        if(d.room){ live.rooms[job.n]=d.room; live.rev=d.rev||live.rev; }
+        if(dirty[job.n]===job.body || (dirty[job.n] && job.body===dirty[job.n])) delete dirty[job.n];
+        else if(dirty[job.n]) { /* newer dirty remains */ }
+        else delete dirty[job.n];
+      }catch(e){
+        remain.push(job);
+        setSave("No signal — queued, will retry","queued");
+      }
+    }
+    saveQueue(remain);
+    applyLiveToMap();
+    if(remain.length<q.length) fetchState().catch(()=>{});   // our own save landed: pull the fresh list once
+    if(!remain.length) setSave("Saved just now","");
+    else setTimeout(flushQueue, 4000);
+  }
+  function setSave(msg, kind){
+    saveMsg=msg;
+    const el=$("pmsave"); if(el){ el.textContent=msg; el.className="pm-save"+(kind?(" "+kind):""); }
+  }
+
+  function refreshInspectCounts(){
+    if(!inspectN) return;
+    const v=roomView(inspectN);
+    const c=countsOf(v.items);
+    const pill=$("pmpill");
+    if(pill){
+      const s=v.status==="Needs work"?"o":(v.status==="Passed"?"c":"u");
+      pill.className="pm-pill "+s;
+      pill.textContent=v.status;
+    }
+    const cnt=$("pmcounts");
+    if(cnt) cnt.textContent=`${c.npass} passed · ${c.nfail} need work · ${c.nblank} not checked`+(v.date?` · ${fmtD(v.date)}`:"");
+    if($("pmsave") && saveMsg) $("pmsave").textContent=saveMsg;
+  }
+
+  window.openPmInspect=function(n){
+    const r=rooms[n]; if(!r) return;
+    inspectN=n;
+    $("sheet").classList.add("pm-mode");
+    const v=roomView(n);
+    const c=countsOf(v.items);
+    const s=v.status==="Needs work"?"o":(v.status==="Passed"?"c":"u");
+    let html=`<div class="sh-head"><div><h2>Room ${r.n}</h2><span class="tc">PM checklist${r.type?" · "+esc(r.type):""}</span></div><button class="x" id="xc" aria-label="Close">×</button></div>`;
+    html+=`<div class="pm-top"><div><span class="pm-pill ${s}" id="pmpill">${esc(v.status)}</span>
+      <div class="pm-counts" id="pmcounts">${c.npass} passed · ${c.nfail} need work · ${c.nblank} not checked${v.date?" · "+fmtD(v.date):""}</div></div>
+      <div class="pm-save" id="pmsave">${esc(saveMsg||"")}</div></div>`;
+    html+=`<label class="pm-field">Your name (saved on this phone)<input id="pmby" type="text" autocomplete="name" placeholder="e.g. Brad" value="${esc(byName()||v.inspector||"")}"></label>`;
+    let sec="";
+    ITEMS.forEach(it=>{
+      const section=it.section||"";
+      const secClass=section.split(" ")[0].replace(/&/g,"");
+      if(section!==sec){
+        sec=section;
+        html+=`<div class="pm-sec ${esc(secClass)}">${esc(section)}</div>`;
+      }
+      const cur=v.items[it.key]||{v:"",note:""};
+      const st=cur.v==="Needs work"?"fail":(cur.v==="Pass"?"pass":"");
+      html+=`<div class="pm-item ${st}" data-key="${esc(it.key)}">
+        <div class="pm-ih">${esc(it.short)}</div>
+        <div class="pm-full">${esc(it.full)}</div>
+        <div class="pm-tog" role="group" aria-label="${esc(it.short)}">
+          <button type="button" data-v="" class="${cur.v===""?"on":""}">Not yet</button>
+          <button type="button" data-v="Pass" class="${cur.v==="Pass"?"on":""}">Pass</button>
+          <button type="button" data-v="Needs work" class="${cur.v==="Needs work"?"on":""}">Needs work</button>
+        </div>
+        <textarea data-note placeholder="Note (optional)">${esc(cur.note||"")}</textarea>
+      </div>`;
+    });
+    html+=`<label class="pm-field">Room notes<textarea id="pmnotes" placeholder="Anything else about this room">${esc(v.notes||"")}</textarea></label>`;
+    html+=`<div class="pm-acts">
+      <button type="button" class="pm-rest" id="pmrest">Mark rest passed</button>
+      <button type="button" class="pm-pdf" id="pmpdf">Generate report</button>
+      <button type="button" class="pm-done" id="pmdone">Done</button>
+    </div>`;
+    $("sc").innerHTML=html;
+    $("ov").classList.add("show"); $("sheet").classList.add("show"); $("sheet").setAttribute("aria-hidden","false");
+    $("sheet").scrollTop=0;
+    $("xc").onclick=()=>closePmInspect(true);
+    $("pmdone").onclick=()=>closePmInspect(false);
+    $("pmby").addEventListener("change",()=>setByName($("pmby").value));
+    $("pmby").addEventListener("blur",()=>setByName($("pmby").value));
+    $("pmnotes").addEventListener("input",()=>{
+      enqueue(n, {notes:$("pmnotes").value, date: todayISO()});
+      refreshInspectCounts();
+    });
+    $("sc").querySelectorAll(".pm-item").forEach(el=>{
+      const key=el.dataset.key;
+      el.querySelectorAll(".pm-tog button").forEach(btn=>{
+        btn.onclick=()=>{
+          el.querySelectorAll(".pm-tog button").forEach(b=>b.classList.remove("on"));
+          btn.classList.add("on");
+          const val=btn.getAttribute("data-v")||"";
+          el.className="pm-item "+(val==="Needs work"?"fail":(val==="Pass"?"pass":""));
+          const note=el.querySelector("textarea").value;
+          enqueue(n, {items:{[key]:{v:val, note}}, date: todayISO()});
+          refreshInspectCounts();
+        };
+      });
+      const ta=el.querySelector("textarea");
+      ta.addEventListener("input",()=>{
+        const on=el.querySelector(".pm-tog button.on");
+        const val=on? (on.getAttribute("data-v")||"") : "";
+        enqueue(n, {items:{[key]:{v:val, note:ta.value}}, date: todayISO()});
+      });
+    });
+    $("pmrest").onclick=()=>{
+      if(!confirm("Mark every remaining unchecked item in room "+n+" as Pass? Items already marked Needs work will stay that way.")) return;
+      const cur=roomView(n);
+      const patch={};
+      ITEMS.forEach(it=>{
+        const v=cur.items[it.key].v||"";
+        if(v!=="Pass" && v!=="Needs work") patch[it.key]={v:"Pass", note:cur.items[it.key].note||""};
+      });
+      enqueue(n, {items:patch, markRestPassed:true, date:todayISO()});
+      // update UI
+      $("sc").querySelectorAll(".pm-item").forEach(el=>{
+        const key=el.dataset.key;
+        if(patch[key]){
+          el.querySelectorAll(".pm-tog button").forEach(b=>b.classList.toggle("on", (b.getAttribute("data-v")||"")==="Pass"));
+          el.className="pm-item pass";
+        }
+      });
+      refreshInspectCounts();
+    };
+    $("pmpdf").onclick=()=>openPmReport();
+    document.body.style.paddingBottom=$("sheet").offsetHeight+"px";
+  };
+
+  function closePmInspect(closeSheet){
+    inspectN=null;
+    $("sheet").classList.remove("pm-mode");
+    flushQueue();
+    if(closeSheet){ closeRoom(); return; }
+    if(typeof openRoom==="function") openRoom(arguments[1]|| +($("sc").querySelector("h2")||{}).textContent?.replace(/\D/g,"") );
+    // reopen summary for the same room
+  }
+  // fix Done button: close inspect and reopen room summary
+  // (override handler after definition)
+  const _open = window.openPmInspect;
+  window.openPmInspect=function(n){
+    _open(n);
+    const done=$("pmdone");
+    if(done) done.onclick=()=>{ inspectN=null; $("sheet").classList.remove("pm-mode"); flushQueue(); openRoom(n); };
+    const xc=$("xc");
+    if(xc) xc.onclick=()=>{ inspectN=null; $("sheet").classList.remove("pm-mode"); flushQueue(); closeRoom(); };
+  };
+
+  function openPmReport(){
+    let box=$("pmrep"), ov=$("pmrepov");
+    if(!box){
+      ov=document.createElement("div"); ov.id="pmrepov";
+      box=document.createElement("div"); box.id="pmrep";
+      box.innerHTML=`<div class="grab"></div>
+        <div class="sh-head"><div><h2>PM report</h2><span class="tc">Rooms lacking</span></div><button class="x" id="pmrepx" type="button" aria-label="Close">×</button></div>
+        <div class="sum" id="pmrepsum"></div>
+        <div class="acts">
+          <button type="button" class="go-pdf" id="pmrepdf">Generate PDF</button>
+          <button type="button" class="go-mail" id="pmrepmail">Email summary</button>
+        </div>
+        <div class="note">On iPhone, Generate PDF will offer Share so you can pick Mail and send it to yourself. Email summary opens a text-only draft if Share isn’t available.</div>
+        <div class="ok" id="pmrepok"></div>
+        <div class="err" id="pmreperr"></div>`;
+      document.body.appendChild(ov); document.body.appendChild(box);
+      $("pmrepx").onclick=closePmReport; ov.onclick=closePmReport;
+      $("pmrepdf").onclick=()=>runPmPdf();
+      $("pmrepmail").onclick=()=>emailPmSummary();
+    }
+    $("pmrepsum").innerHTML=pmReportPreviewHtml();
+    $("pmrepok").style.display="none"; $("pmreperr").style.display="none";
+    ov.classList.add("show"); box.classList.add("show");
+  }
+  function closePmReport(){
+    const box=$("pmrep"), ov=$("pmrepov");
+    if(box) box.classList.remove("show");
+    if(ov) ov.classList.remove("show");
+  }
+  window.openPmReport=openPmReport;
+
+  function eachRoomView(){
+    return Object.keys(rooms).map(Number).sort((a,b)=>a-b).map(n=>({n, type:(rooms[n].type||""), ...roomView(n), c:countsOf(roomView(n).items)}));
+  }
+  function buildPmReport(){
+    const list=eachRoomView();
+    const checked=list.filter(r=>r.status!=="Not checked");
+    const lacking=list.filter(r=>r.status==="Needs work");
+    const passed=list.filter(r=>r.status==="Passed");
+    const unchecked=list.filter(r=>r.status==="Not checked");
+    const freq={};
+    lacking.forEach(r=>{
+      ITEMS.forEach(it=>{
+        if(r.items[it.key].v==="Needs work"){
+          freq[it.key]=freq[it.key]||{short:it.short, full:it.full, n:0};
+          freq[it.key].n++;
+        }
+      });
+    });
+    const freqRows=Object.keys(freq).map(k=>freq[k]).sort((a,b)=>b.n-a.n);
+    const when=(typeof rptWhen==="function"?rptWhen(): new Date().toLocaleString("en-US",{timeZone:"America/New_York"}));
+    const lines=[
+      (RP.company||"Lodging LLC")+" — Preventive Maintenance report",
+      RP.name+(RP.address?" · "+RP.address:""),
+      "Generated: "+when,
+      `Rooms checked: ${checked.length}  ·  Needs work: ${lacking.length}  ·  Passed: ${passed.length}  ·  Not checked: ${unchecked.length}`,
+      ""
+    ];
+    lines.push("ROOMS LACKING");
+    if(!lacking.length) lines.push("  None");
+    lacking.forEach(r=>{
+      const fails=ITEMS.filter(it=>r.items[it.key].v==="Needs work")
+        .map(it=>it.short+(r.items[it.key].note?": "+r.items[it.key].note:""));
+      lines.push(`  ${r.n}${r.type?" ("+r.type+")":""} — ${fails.join("; ")}`);
+      if(r.notes) lines.push("    Notes: "+r.notes);
+      if(r.inspector || r.date) lines.push("    "+[r.date&&("Checked "+r.date), r.inspector&&("Inspector "+r.inspector)].filter(Boolean).join(" · "));
+    });
+    lines.push("");
+    lines.push("ITEM FREQUENCY");
+    freqRows.forEach(f=>lines.push(`  ${f.short}: ${f.n}`));
+    if(unchecked.length){
+      lines.push("");
+      lines.push("NOT CHECKED: "+unchecked.map(r=>r.n).join(", "));
+    }
+    let html=`<div class="stats">
+      <div class="stat"><div class="n">${checked.length}</div><div class="l">Checked</div></div>
+      <div class="stat bad"><div class="n">${lacking.length}</div><div class="l">Needs work</div></div>
+      <div class="stat perfect"><div class="n">${passed.length}</div><div class="l">Passed</div></div>
+      <div class="stat"><div class="n">${unchecked.length}</div><div class="l">Not checked</div></div>
+    </div>`;
+    html+=`<p class="note">Preventive Maintenance checklist — ${ITEMS.length} items per room. Generated from the live inspection log.</p>`;
+    if(freqRows.length){
+      html+=`<div class="subh">Most frequent needs</div><table><thead><tr><th>Item</th><th style="width:70px">Rooms</th></tr></thead><tbody>`;
+      html+=freqRows.map(f=>`<tr><td><b>${esc(f.short)}</b><br><small>${esc(f.full)}</small></td><td>${f.n}</td></tr>`).join("");
+      html+="</tbody></table>";
+    }
+    html+=`<div class="subh">Rooms lacking (${lacking.length})</div>`;
+    if(!lacking.length) html+=`<p class="none">No rooms currently need PM work.</p>`;
+    else {
+      html+=`<table><thead><tr><th style="width:64px">Room</th><th>Failed items</th><th>Notes</th><th style="width:110px">Checked / by</th></tr></thead><tbody>`;
+      lacking.forEach(r=>{
+        const fails=ITEMS.filter(it=>r.items[it.key].v==="Needs work")
+          .map(it=>`<b>${esc(it.short)}</b>${r.items[it.key].note?": "+esc(r.items[it.key].note):""}`).join("<br>");
+        html+=`<tr><td><b>${r.n}</b>${r.type?`<br><small>${esc(r.type)}</small>`:""}</td><td>${fails}</td><td>${esc(r.notes||"—")}</td><td>${r.date?esc(fmtD(r.date)):""}${r.inspector?"<br>"+esc(r.inspector):""}</td></tr>`;
+      });
+      html+="</tbody></table>";
+    }
+    html+=`<div class="subh">Not checked (${unchecked.length})</div>`;
+    html+=unchecked.length?`<p class="nums">${esc(unchecked.map(r=>r.n).join(", "))}</p>`:`<p class="none">All rooms have been inspected.</p>`;
+    const fname=`${RP.file_prefix||"QI"}_PM_Rooms_Lacking_${(typeof rptStampFile==="function"?rptStampFile():todayISO())}.pdf`;
+    return {when, lines, secs:[{title:"Preventive Maintenance — rooms lacking", html}], subjectParts:["PM rooms lacking"], fname, title:"Preventive Maintenance Report"};
+  }
+  function pmReportPreviewHtml(){
+    const list=eachRoomView();
+    const lacking=list.filter(r=>r.status==="Needs work").length;
+    const passed=list.filter(r=>r.status==="Passed").length;
+    const unchecked=list.filter(r=>r.status==="Not checked").length;
+    const checked=list.length-unchecked;
+    return `<b>${checked}</b> rooms checked · <b>${lacking}</b> need work · <b>${passed}</b> passed · <b>${unchecked}</b> not checked. The PDF lists every failed item with notes, room notes, inspector and date, plus item frequency.`;
+  }
+  const PMREP_UI={ok:"pmrepok", err:"pmreperr", btns:["pmrepdf","pmrepmail"]};
+  async function shareOrSavePdf(rep){
+    const host=document.createElement("div");
+    host.style.cssText="position:fixed;left:-10000px;top:0;width:7.5in;background:#fff;";
+    const wrap=document.createElement("div");
+    wrap.className="pdfroot"; wrap.style.cssText="width:7.5in;max-width:7.5in;overflow:hidden;background:#fff";
+    wrap.innerHTML=`<style>${odCss(true)}</style>${officialDocHtml(rep,false)}`;
+    host.appendChild(wrap); document.body.appendChild(host);
+    try{
+      const html2pdf=await loadHtml2Pdf();
+      const opt={
+        margin:[0.45,0.5,0.55,0.5], filename:rep.fname,
+        image:{type:"jpeg",quality:0.96},
+        html2canvas:{scale:2,useCORS:true,letterRendering:true,backgroundColor:"#ffffff",scrollX:0,scrollY:0},
+        jsPDF:{unit:"in",format:"letter",orientation:"portrait"},
+        pagebreak:{mode:["css","legacy"]}
+      };
+      let blob=null;
+      try{
+        blob=await html2pdf().set(opt).from(wrap).outputPdf("blob");
+      }catch(e){
+        const worker=html2pdf().set(opt).from(wrap).toPdf();
+        const pdf=await worker.get("pdf");
+        blob=pdf.output("blob");
+      }
+      const file=new File([blob], rep.fname, {type:"application/pdf"});
+      if(navigator.canShare && navigator.canShare({files:[file]})){
+        try{
+          await navigator.share({files:[file], title:rep.title||"PM report", text:(RP.name||"Hotel")+" — PM rooms lacking"});
+          uiMsg(PMREP_UI,"ok","PDF shared. Pick Mail to send it to yourself.");
+          return true;
+        }catch(err){
+          if(err && err.name==="AbortError"){ uiMsg(PMREP_UI,"ok","Share canceled."); return false; }
+        }
+      }
+      const a=document.createElement("a");
+      a.href=URL.createObjectURL(blob); a.download=rep.fname;
+      document.body.appendChild(a); a.click(); a.remove();
+      uiMsg(PMREP_UI,"ok",`PDF saved as <b>${esc(rep.fname)}</b>. Check Downloads or the Files app.`);
+      return true;
+    }catch(err){
+      uiMsg(PMREP_UI,"err","PDF failed ("+esc(err&&err.message?err.message:"error")+"). Opening a print view — choose Save as PDF / Share.");
+      openOfficialWindow(rep, true, PMREP_UI);
+      return false;
+    }finally{ host.remove(); }
+  }
+  async function runPmPdf(){
+    uiMsg(PMREP_UI,"err","");
+    const rep=buildPmReport();
+    $("pmrepdf").disabled=true;
+    try{ await shareOrSavePdf(rep); }
+    finally{ $("pmrepdf").disabled=false; }
+  }
+  function emailPmSummary(){
+    const rep=buildPmReport();
+    const subj=`[${RP.tag||"QI Report"}] ${RP.name} — PM rooms lacking`;
+    const body=["Lodging LLC — Preventive Maintenance report", RP.name+(RP.address?" · "+RP.address:""), "Generated: "+rep.when, "", ...rep.lines.slice(0,50),
+      rep.lines.length>50?"…(see the PDF for the full official report)":"",
+      "","Attach the PDF if you generated one."].filter((x,i,a)=>x!==""||a[i-1]!=="").join("\r\n");
+    const head=`mailto:${MI.to.join("@")}?subject=${enc(subj)}&body=`;
+    let text=body, truncated=false;
+    const max=Math.max(400, 1800-head.length);
+    if(enc(text).length>max){
+      text=body.slice(0, Math.min(body.length, 900))+"\r\n\r\n[Summary trimmed — attach the PDF for the full report.]";
+      truncated=true;
+    }
+    const url=head+enc(text);
+    uiMsg(PMREP_UI,"ok","Opening your mail app with a text summary"+(truncated?" (trimmed)":"")+". <a href=\""+esc(url)+"\">Open email again</a>.");
+    window.location.href=url;
+  }
+
+  // Header + popup hooks
+  const hdr=document.querySelector(".hdr-acts");
+  if(hdr && !$("pmrepopen")){
+    const b=document.createElement("button");
+    b.className="pm-open"; b.id="pmrepopen"; b.type="button"; b.textContent="PM report";
+    hdr.appendChild(b);
+    b.onclick=openPmReport;
+  }
+  const _openRoom=openRoom;
+  window.openRoom=openRoom=function(n){
+    const ok=_openRoom(n);
+    if(ok && $("sc") && !$("pminsp")){
+      const btn=document.createElement("button");
+      btn.className="pm-insp"; btn.id="pminsp"; btn.type="button";
+      btn.textContent="Inspect · PM checklist";
+      const rpt=$("rpt");
+      if(rpt) rpt.parentNode.insertBefore(btn, rpt);
+      else $("sc").appendChild(btn);
+      btn.onclick=()=>window.openPmInspect(n);
+    }
+    return ok;
+  };
+
+  window.addEventListener("online", ()=>flushQueue());
+  window.__pmFlush=flushQueue;
+  window.__pmLive=()=>live;
+  window.__pmDirty=()=>dirty;
+  // Poll only the version number (1 KV read), only while the tab is visible; fetch /state when it changes.
+  async function checkVersion(){
+    if(checking || (typeof document!=="undefined" && document.hidden)) return;
+    checking=true;
+    try{
+      if(!stateLoaded){ await fetchState(); return; }
+      const r=await fetch(API+"/version"+HQ, {cache:"no-store"});
+      if(!r.ok) return;
+      const d=await r.json();
+      if(d && d.ok && Number(d.rev)!==Number(live.rev)) await fetchState();
+    }catch(e){ /* offline: try again next tick */ }
+    finally{ checking=false; }
+  }
+  function startPoll(){ if(!pollTimer) pollTimer=setInterval(checkVersion, POLL_MS); }
+  function stopPoll(){ if(pollTimer){ clearInterval(pollTimer); pollTimer=null; } }
+  document.addEventListener("visibilitychange", ()=>{
+    if(document.hidden){ stopPoll(); flushQueue(); }
+    else { checkVersion(); startPoll(); flushQueue(); }
+  });
+  window.addEventListener("pagehide", ()=>{ try{ flushQueue(); }catch(e){} });
+  window.__pmCheckVersion=checkVersion;
+  if(!document.hidden) startPoll();
+
+  // ===================== Hotel report builder (read-only) =====================
+  // Pick a hotel, any of the 32 PM items (1..all) and a result filter, then list every matching room.
+  // Reads GET /state?hotel=… at most once per hotel per opening (reuses the map's own live data for this hotel).
+  const RB_HOTELS = PM.hotels || {};
+  const RB_PAGE = {qi:"quality-inn", sh:"springhill", ci:"comfort-inn"};
+  const RB_CODES = Object.keys(RB_PAGE);
+  const RB_SS = "pm-report-builder";
+  const rb = {hotel: HOTEL_CODE, sel: new Set(), filter:"failed", group:"item", data:{}, result:null, genSeq:0};
+  const RB_FILTERS = [["failed","Failed only"],["passed","Passed only"],["all","All results"],["blank","Not yet inspected"]];
+
+  function rbHotelName(h){ return (RB_HOTELS[h] && RB_HOTELS[h].name) || (h==="sh" ? "SpringHill Suites" : (h==="ci" ? "Comfort Inn River's Edge" : "Quality Inn")); }
+  function rbRoomList(h, st){
+    const set = new Set(((RB_HOTELS[h] && RB_HOTELS[h].rooms) || []).map(Number));
+    if(h===HOTEL_CODE) Object.keys(rooms).forEach(k=>set.add(+k));
+    Object.keys((st && st.rooms) || {}).forEach(k=>{ if(/^\d+$/.test(k)) set.add(+k); });
+    return [...set].sort((a,b)=>a-b);
+  }
+  function rbSaveSel(){
+    try{ sessionStorage.setItem(RB_SS, JSON.stringify({sel:[...rb.sel], filter:rb.filter, group:rb.group})); }catch(e){}
+  }
+  function rbLoadSel(){
+    try{
+      const s=JSON.parse(sessionStorage.getItem(RB_SS)||"null");
+      if(s){
+        rb.sel=new Set((s.sel||[]).filter(k=>ITEMS.some(it=>it.key===k)));
+        if(RB_FILTERS.some(f=>f[0]===s.filter)) rb.filter=s.filter;
+        if(s.group==="room"||s.group==="item") rb.group=s.group;
+      }
+    }catch(e){}
+  }
+  function rbFmtAt(at, fallbackDate){
+    if(at){
+      const d=new Date(at);
+      if(!isNaN(d)) return d.toLocaleDateString("en-US",{timeZone:"America/New_York",month:"numeric",day:"numeric",year:"2-digit"});
+    }
+    if(fallbackDate){ try{ return fmtD(fallbackDate); }catch(e){ return fallbackDate; } }
+    return "";
+  }
+  function rbNow(){ return new Date().toLocaleString("en-US",{timeZone:"America/New_York",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})+" ET"; }
+
+  function rbBuild(){
+    const box=document.createElement("div"); box.id="pmrb"; box.setAttribute("role","dialog"); box.setAttribute("aria-label","Hotel report");
+    box.innerHTML=`
+      <div class="rb-top">
+        <button type="button" class="rb-back" id="rbclose" aria-label="Close report">‹ Map</button>
+        <h2>Hotel report</h2>
+        <span class="rb-sp"></span>
+      </div>
+      <div class="rb-body" id="rbsetup">
+        <div class="rb-lbl">Hotel</div>
+        <div class="rb-seg" id="rbhotel" role="radiogroup" aria-label="Hotel">
+          <button type="button" data-h="qi">Quality Inn</button>
+          <button type="button" data-h="sh">SpringHill</button>
+          <button type="button" data-h="ci">Comfort Inn</button>
+        </div>
+        <div class="rb-rowhead"><div class="rb-lbl">Inspection items <span id="rbcount" class="rb-muted"></span></div>
+          <div class="rb-mini"><button type="button" id="rball">Select all</button><button type="button" id="rbclear">Clear</button></div></div>
+        <div id="rbitems"></div>
+        <div class="rb-lbl">Show</div>
+        <div class="rb-seg rb-filters" id="rbfilter" role="radiogroup" aria-label="Result filter">
+          ${RB_FILTERS.map(f=>`<button type="button" data-f="${f[0]}">${f[1]}</button>`).join("")}
+        </div>
+        <div class="rb-err" id="rberr"></div>
+        <button type="button" class="rb-gen" id="rbgen">Generate report</button>
+        <p class="rb-note">Uses the latest saved inspections. Running a report doesn't change anything.</p>
+      </div>
+      <div class="rb-body" id="rbout" hidden></div>`;
+    document.body.appendChild(box);
+    const secs=[]; ITEMS.forEach(it=>{ const s=it.section||"Other"; let g=secs.find(x=>x.s===s); if(!g){ g={s,items:[]}; secs.push(g);} g.items.push(it); });
+    $("rbitems").innerHTML=secs.map(g=>`<div class="rb-sec"><div class="rb-sech ${esc(g.s.split(" ")[0])}" data-sec="${esc(g.s)}"><span>${esc(g.s)}</span><button type="button">Select group</button></div>
+      <div class="rb-grid">${g.items.map(it=>`<label class="rb-chk"><input type="checkbox" value="${esc(it.key)}"><span>${esc(it.short)}</span></label>`).join("")}</div></div>`).join("");
+    $("rbclose").onclick=rbClose;
+    $("rbhotel").querySelectorAll("button").forEach(b=>b.onclick=()=>{ rb.hotel=b.dataset.h; rbSyncSetup(); });
+    $("rbfilter").querySelectorAll("button").forEach(b=>b.onclick=()=>{ rb.filter=b.dataset.f; rbSyncSetup(); rbSaveSel(); });
+    $("rbitems").addEventListener("change",e=>{
+      const c=e.target; if(!c || c.type!=="checkbox") return;
+      if(c.checked) rb.sel.add(c.value); else rb.sel.delete(c.value);
+      rbSyncSetup(); rbSaveSel();
+    });
+    $("rbitems").querySelectorAll(".rb-sech button").forEach(b=>b.onclick=()=>{
+      const sec=b.parentNode.dataset.sec;
+      const keys=ITEMS.filter(it=>(it.section||"Other")===sec).map(it=>it.key);
+      const allOn=keys.every(k=>rb.sel.has(k));
+      keys.forEach(k=> allOn ? rb.sel.delete(k) : rb.sel.add(k));
+      rbSyncSetup(); rbSaveSel();
+    });
+    $("rball").onclick=()=>{ ITEMS.forEach(it=>rb.sel.add(it.key)); rbSyncSetup(); rbSaveSel(); };
+    $("rbclear").onclick=()=>{ rb.sel.clear(); rbSyncSetup(); rbSaveSel(); };
+    $("rbgen").onclick=()=>rbGenerate();
+  }
+  function rbSyncSetup(){
+    $("rbhotel").querySelectorAll("button").forEach(b=>{ const on=b.dataset.h===rb.hotel; b.classList.toggle("on",on); b.setAttribute("aria-checked",on); });
+    $("rbfilter").querySelectorAll("button").forEach(b=>{ const on=b.dataset.f===rb.filter; b.classList.toggle("on",on); b.setAttribute("aria-checked",on); });
+    $("rbitems").querySelectorAll("input[type=checkbox]").forEach(c=>{ c.checked=rb.sel.has(c.value); c.parentNode.classList.toggle("on",c.checked); });
+    $("rbitems").querySelectorAll(".rb-sech").forEach(h=>{
+      const keys=ITEMS.filter(it=>(it.section||"Other")===h.dataset.sec).map(it=>it.key);
+      h.querySelector("button").textContent = keys.every(k=>rb.sel.has(k)) ? "Clear group" : "Select group";
+    });
+    $("rbcount").textContent=`(${rb.sel.size} of ${ITEMS.length} selected)`;
+  }
+  function rbOpen(opts){
+    opts=opts||{};
+    if(!$("pmrb")) rbBuild();
+    rbLoadSel();
+    rb.hotel = RB_CODES.includes(opts.hotel) ? opts.hotel : HOTEL_CODE;
+    if(opts.item && ITEMS.some(it=>it.key===opts.item)) rb.sel=new Set([opts.item]);
+    rbSyncSetup();
+    $("rbsetup").hidden=false; $("rbout").hidden=true;
+    $("pmrb").classList.add("show"); document.body.classList.add("rb-open");
+    $("pmrb").scrollTop=0;
+  }
+  function rbClose(){
+    const b=$("pmrb"); if(b) b.classList.remove("show");
+    document.body.classList.remove("rb-open","rb-printing");
+    rbSaveSel();
+  }
+  window.openReportBuilder=rbOpen;
+
+  async function rbGetState(h){
+    // This hotel: reuse what the map already loaded unless one of our saves is still queued on this phone.
+    if(h===HOTEL_CODE && stateLoaded && !loadQueue().length) return {rev:live.rev, rooms:live.rooms, at:rbNow()};
+    const r=await fetch(API+"/state?hotel="+encodeURIComponent(h), {cache:"no-store"});
+    if(!r.ok) throw new Error("server returned "+r.status);
+    const d=await r.json();
+    if(!d || !d.ok) throw new Error((d&&d.error)||"bad data");
+    return {rev:d.rev||0, rooms:d.rooms||{}, at:rbNow()};
+  }
+
+  function rbCompute(h, st){
+    const list=rbRoomList(h, st);
+    const keys=ITEMS.filter(it=>rb.sel.has(it.key));
+    const rows=[]; const per={};
+    keys.forEach(it=>per[it.key]={failed:0, passed:0, blank:0});
+    let inspectedRooms=0;
+    list.forEach(n=>{
+      const rec=(st.rooms[n]||st.rooms[String(n)])||null;
+      const its=(rec && rec.items)||{};
+      if(rec && ITEMS.some(it=>its[it.key] && its[it.key].v)) inspectedRooms++;
+      keys.forEach(it=>{
+        const x=its[it.key]||{};
+        const v=x.v||"";
+        const res = v==="Needs work" ? "failed" : (v==="Pass" ? "passed" : "blank");
+        per[it.key][res]++;
+        const keep = rb.filter==="all" ? true : rb.filter===res;
+        if(keep) rows.push({n, key:it.key, item:it.short, res,
+          v: res==="failed"?"Needs work":(res==="passed"?"Pass":"Not inspected"),
+          note:x.note||"", date: res==="blank" ? "" : rbFmtAt(x.at, rec && rec.date),
+          by: res==="blank" ? "" : (x.by || (rec && rec.inspector) || "")});
+      });
+    });
+    return {hotel:h, rooms:list, keys, rows, per, inspectedRooms, filter:rb.filter, when:rbNow()};
+  }
+  async function rbGenerate(){
+    const err=$("rberr"); err.textContent="";
+    if(!rb.sel.size){ err.textContent="Pick at least one inspection item (or tap Select all)."; return; }
+    const btn=$("rbgen"); btn.disabled=true; btn.textContent="Loading…";
+    const h=rb.hotel; const seq=++rb.genSeq;
+    try{
+      const st=await rbGetState(h);
+      if(seq!==rb.genSeq) return;
+      rb.result=rbCompute(h, st);
+      rbRenderOut();
+      rbSaveSel();
+    }catch(e){
+      err.textContent="Couldn't load the inspections ("+((e&&e.message)||"no connection")+"). Check signal and try again.";
+    }finally{ btn.disabled=false; btn.textContent="Generate report"; }
+  }
+
+  function rbFilterWord(f){ return {failed:"Failed only", passed:"Passed only", all:"All results", blank:"Not yet inspected"}[f]||f; }
+  function rbResCls(r){ return r==="failed"?"bad":(r==="passed"?"ok":"na"); }
+  function rbRoomLink(n, h){
+    return `<button type="button" class="rb-room" data-n="${n}" data-h="${h}" title="Open room ${n} on the map">${n}</button>`;
+  }
+  function rbPl(n, w){ return n+" "+w+(n===1?"":"s"); }
+  function rbSummaryHtml(R){
+    const f=R.filter;
+    const lines=R.keys.map(it=>{
+      const p=R.per[it.key];
+      let main, extra=`(${p.failed} failed, ${p.passed} passed, ${p.blank} not inspected)`;
+      if(f==="failed") main=`<b>${p.failed}</b> ${p.failed===1?"room":"rooms"} failed`;
+      else if(f==="passed") main=`<b>${p.passed}</b> ${p.passed===1?"room":"rooms"} passed`;
+      else if(f==="blank") main=`<b>${p.blank}</b> ${p.blank===1?"room":"rooms"} not yet inspected`;
+      else { main=`<b>${p.failed}</b> failed · <b>${p.passed}</b> passed · <b>${p.blank}</b> not inspected`; extra=""; }
+      return `<li><span class="rb-it">${esc(it.short)}</span>: ${main}${extra?` <span class="rb-muted">${extra}</span>`:""}</li>`;
+    });
+    return `<ul class="rb-sum">${lines.join("")}</ul>`;
+  }
+  function rbTableHtml(R, rows, showRoom){
+    if(!rows.length) return `<p class="rb-none">No rooms match.</p>`;
+    return `<table class="rb-tbl"><thead><tr>${showRoom?"<th>Room</th>":"<th>Item</th>"}<th>Result</th><th>Note</th><th>Checked</th><th>By</th></tr></thead><tbody>`+
+      rows.map(r=>`<tr class="${rbResCls(r.res)}"><td>${showRoom?rbRoomLink(r.n,R.hotel):esc(r.item)}</td><td class="rb-res">${esc(r.v)}</td><td class="rb-note-c">${esc(r.note)}</td><td class="rb-dt">${esc(r.date)}</td><td>${esc(r.by)}</td></tr>`).join("")+
+      `</tbody></table>`;
+  }
+  function rbRenderOut(){
+    const R=rb.result; if(!R) return;
+    const out=$("rbout");
+    const roomsInRows=new Set(R.rows.map(r=>r.n)).size;
+    let html=`<div class="rb-outacts rb-noprint">
+        <button type="button" id="rbback">‹ Change selection</button>
+        <button type="button" id="rbprint">Print / Save PDF</button>
+        <button type="button" id="rbcopy">Copy as text</button>
+      </div>
+      <div class="rb-msg rb-noprint" id="rbmsg"></div>
+      <div class="rb-hd"><h3>${esc(rbHotelName(R.hotel))} — PM inspection report</h3>
+        <div class="rb-sub">${esc(rbFilterWord(R.filter))} · ${rbPl(R.keys.length,"item")}: ${esc(R.keys.map(k=>k.short).join(", "))}</div>
+        <div class="rb-sub">Generated ${esc(R.when)} · ${R.inspectedRooms} of ${R.rooms.length} rooms have inspections</div></div>
+      <div class="rb-tot"><b>${R.rows.length}</b> matching ${R.rows.length===1?"check":"checks"} in <b>${roomsInRows}</b> ${roomsInRows===1?"room":"rooms"}</div>
+      ${rbSummaryHtml(R)}
+      <div class="rb-seg rb-group rb-noprint" id="rbgroup"><button type="button" data-g="item">Group by item</button><button type="button" data-g="room">Group by room</button></div>`;
+    if(rb.group==="item"){
+      R.keys.forEach(it=>{
+        const rows=R.rows.filter(r=>r.key===it.key);
+        html+=`<div class="rb-gh">${esc(it.short)} <span class="rb-muted">— ${rbPl(rows.length,"room")}</span><div class="rb-gfull">${esc(it.full||"")}</div></div>`+rbTableHtml(R, rows, true);
+      });
+    }else{
+      const ns=[...new Set(R.rows.map(r=>r.n))].sort((a,b)=>a-b);
+      if(!ns.length) html+=`<p class="rb-none">No rooms match.</p>`;
+      ns.forEach(n=>{
+        const rows=R.rows.filter(r=>r.n===n);
+        html+=`<div class="rb-gh">Room ${rbRoomLink(n,R.hotel)} <span class="rb-muted">— ${rbPl(rows.length,"item")}</span></div>`+rbTableHtml(R, rows, false);
+      });
+    }
+    html+=`<p class="rb-note rb-noprint">Tap a room number to open it on the map.</p>`;
+    out.innerHTML=html;
+    out.querySelectorAll("#rbgroup button").forEach(b=>{ b.classList.toggle("on", b.dataset.g===rb.group); b.onclick=()=>{ rb.group=b.dataset.g; rbSaveSel(); const y=$("pmrb").scrollTop; rbRenderOut(); $("pmrb").scrollTop=y; }; });
+    $("rbback").onclick=()=>{ out.hidden=true; $("rbsetup").hidden=false; $("pmrb").scrollTop=0; };
+    $("rbprint").onclick=()=>rbPrint();
+    $("rbcopy").onclick=()=>rbCopy();
+    out.querySelectorAll(".rb-room").forEach(b=>b.onclick=()=>rbOpenRoom(+b.dataset.n, b.dataset.h));
+    $("rbsetup").hidden=true; out.hidden=false; $("pmrb").scrollTop=0;
+  }
+  function rbOpenRoom(n, h){
+    if(h===HOTEL_CODE){
+      rbClose();
+      try{ if(typeof closeRoom==="function") closeRoom(); }catch(e){}
+      try{ openRoom(n); }catch(e){}
+    }else{
+      rbSaveSel();
+      location.href="../"+RB_PAGE[h]+"/#room="+n;
+    }
+  }
+  function rbText(){
+    const R=rb.result; if(!R) return "";
+    const f=R.filter;
+    const roomsInRows=new Set(R.rows.map(r=>r.n)).size;
+    const L=[`${rbHotelName(R.hotel)} — PM inspection report`,
+      `${rbFilterWord(f)} · ${rbPl(R.keys.length,"item")}`,
+      `Generated ${R.when} · ${R.inspectedRooms} of ${R.rooms.length} rooms have inspections`,
+      `${R.rows.length} matching ${R.rows.length===1?"check":"checks"} in ${rbPl(roomsInRows,"room")}`, "", "SUMMARY"];
+    R.keys.forEach(it=>{
+      const p=R.per[it.key];
+      if(f==="failed") L.push(`  ${it.short}: ${rbPl(p.failed,"room")} failed (${p.passed} passed, ${p.blank} not inspected)`);
+      else if(f==="passed") L.push(`  ${it.short}: ${rbPl(p.passed,"room")} passed (${p.failed} failed, ${p.blank} not inspected)`);
+      else if(f==="blank") L.push(`  ${it.short}: ${rbPl(p.blank,"room")} not yet inspected (${p.failed} failed, ${p.passed} passed)`);
+      else L.push(`  ${it.short}: ${p.failed} failed, ${p.passed} passed, ${p.blank} not inspected`);
+    });
+    const tail=r=>`${r.v}${r.note?" — "+r.note:""}${r.date?" — "+r.date:""}${r.by?" — "+r.by:""}`;
+    L.push("");
+    if(rb.group==="item"){
+      R.keys.forEach(it=>{
+        const rows=R.rows.filter(r=>r.key===it.key);
+        L.push(`${it.short.toUpperCase()} (${rows.length})`);
+        if(!rows.length) L.push("  None");
+        rows.forEach(r=>L.push(`  ${r.n}: ${tail(r)}`));
+        L.push("");
+      });
+    }else{
+      const ns=[...new Set(R.rows.map(r=>r.n))].sort((a,b)=>a-b);
+      if(!ns.length) L.push("No rooms match.");
+      ns.forEach(n=>{
+        L.push(`ROOM ${n}`);
+        R.rows.filter(r=>r.n===n).forEach(r=>L.push(`  ${r.item}: ${tail(r)}`));
+        L.push("");
+      });
+    }
+    return L.join("\n").replace(/\n+$/,"\n");
+  }
+  async function rbCopy(){
+    const t=rbText(); const msg=$("rbmsg");
+    let ok=false;
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); ok=true; }
+    }catch(e){}
+    if(!ok){
+      const ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly","");
+      ta.style.cssText="position:fixed;left:0;top:0;opacity:0;";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try{ ok=document.execCommand("copy"); }catch(e2){}
+      ta.remove();
+    }
+    if(ok){ msg.textContent="Copied. Paste it into your email."; msg.className="rb-msg rb-noprint ok"; return; }
+    let box=$("rbcopyta");
+    if(!box){ box=document.createElement("textarea"); box.id="rbcopyta"; box.className="rb-copyta rb-noprint"; box.readOnly=true; msg.parentNode.insertBefore(box, msg.nextSibling); }
+    box.value=t; box.focus(); box.select();
+    msg.textContent="Couldn't copy automatically — the text is selected below, copy it from there."; msg.className="rb-msg rb-noprint";
+  }
+  function rbPrint(){
+    document.body.classList.add("rb-printing");
+    const done=()=>{ document.body.classList.remove("rb-printing"); window.removeEventListener("afterprint", done); };
+    window.addEventListener("afterprint", done);
+    try{ window.print(); }catch(e){ done(); }
+    setTimeout(done, 60000);
+  }
+
+  // Report button in the header (next to the existing PM report button)
+  (function(){
+    const hdr=document.querySelector(".hdr-acts");
+    if(hdr && !$("rbreport")){
+      const b=document.createElement("button");
+      b.className="rb-open"; b.id="rbreport"; b.type="button"; b.textContent="Report";
+      hdr.appendChild(b);
+      b.onclick=()=>rbOpen();
+    }
+    // Deep links: #reportbuilder  |  #reportbuilder=sh  |  from the hotel picker: ?report=1 or ?report=1&hotel=sh
+    const hp2=new URLSearchParams(location.hash.replace(/^#/,""));
+    const qp=new URLSearchParams(location.search);
+    if(hp2.has("reportbuilder") || qp.get("report")==="1"){
+      const h=hp2.get("reportbuilder") || qp.get("hotel") || "";
+      setTimeout(()=>rbOpen({hotel:RB_CODES.includes(h)?h:null}), 300);
+    }
+  })();
+  // ===================== end hotel report builder =====================
+  fetchState().catch(()=>{});
+  flushQueue();
+})();
+
+// ---- start (hash options: #floor=2  #room=101  #zoom=fit|<px per unit>  #cat=mold (default Overall)  #report=101) ----
+const hp=new URLSearchParams(location.hash.replace(/^#/,""));
+u=defaultU();
+cat=findCat(hp.get("cat")); renderCatbar(); renderCat();
+setFloor(FLOOR_NUMS.includes(+(hp.get("floor")||0))?+(hp.get("floor")):FLOOR_NUMS[0]);
+const z=hp.get("zoom"); if(z==="fit") setZoom(fitU()); else if(z&&!isNaN(+z)) setZoom(+z);
+if(hp.get("room")) openRoom(parseInt(hp.get("room"),10));
+if(hp.get("area")) openArea(hp.get("area"));
+if(hp.get("report")!==null){const rr=hp.get("report"); openIssue(rooms[rr]?rr:undefined);}
+let lastW=window.innerWidth; window.addEventListener("resize",()=>{if(Math.abs(window.innerWidth-lastW)>40){lastW=window.innerWidth; if(u<fitU()) setZoom(fitU());}});
+})();
+</script>
+</body>
+</html>
